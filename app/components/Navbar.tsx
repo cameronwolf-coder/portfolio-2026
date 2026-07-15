@@ -32,8 +32,8 @@ const navConfig = {
     ),
     links: [
       { href: "/", label: "Home" },
-      { href: "/#work", label: "Work" },
-      { href: "/#experience", label: "Experience" },
+      { href: "/#proof", label: "Work" },
+      { href: "/#method", label: "Method" },
       { href: "/systems", label: "Systems" },
       { href: "/#contact", label: "Contact" },
     ],
@@ -103,6 +103,7 @@ export default function Navbar({
 
             {/* Mobile: Hamburger */}
             <button
+              type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
               className="md:hidden text-dark-text p-2"
               aria-label="Toggle menu"

@@ -31,8 +31,8 @@ const footerConfig = {
       "GTM and operations systems builder focused on CRM architecture, automation, attribution, AI workflows, onboarding, and revenue infrastructure.",
     nav: [
       { href: "/", label: "Home" },
-      { href: "/#work", label: "Work" },
-      { href: "/#experience", label: "Experience" },
+      { href: "/#proof", label: "Work" },
+      { href: "/#method", label: "Method" },
       { href: "/systems", label: "Systems" },
       { href: "/#contact", label: "Contact" },
     ],

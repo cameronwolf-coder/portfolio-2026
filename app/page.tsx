@@ -1,25 +1,25 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Linkedin, Mail } from "lucide-react";
-import Navbar from "./components/Navbar";
-import SectionHeader from "./components/SectionHeader";
-import ExperienceTimeline from "./components/ExperienceTimeline";
-import HeroHeadshot from "./components/HeroHeadshot";
-import SkillsMarquee from "./components/SkillsMarquee";
-import Footer from "./components/Footer";
+import {
+  documentationSteps,
+  portfolioProjects,
+  principles,
+  proof,
+  technicalProof,
+} from "./home-content";
+import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.cameronwolf.info"),
-  title: "Cameron Wolf | GTM & Operations Systems Builder",
+  title: "GTM Engineering Portfolio | Cameron Wolf",
   description:
-    "Personal portfolio for Cameron Wolf, a GTM and operations systems builder creating CRM architecture, automation, attribution, AI workflows, onboarding systems, and revenue infrastructure.",
-  alternates: {
-    canonical: "https://www.cameronwolf.info",
-  },
+    "A business-first GTM engineering portfolio covering CRM architecture, automation, lead routing, attribution, AI workflows, and revenue systems built by Cameron Wolf.",
+  alternates: { canonical: "https://www.cameronwolf.info" },
   openGraph: {
-    title: "Cameron Wolf | GTM & Operations Systems Builder",
+    title: "GTM Engineering Portfolio | Cameron Wolf",
     description:
-      "CRM architecture, automation, attribution, AI workflows, customer operations, and growth systems by Cameron Wolf.",
+      "Revenue systems, real constraints, and end-to-end GTM engineering work by Cameron Wolf.",
     url: "https://www.cameronwolf.info",
     siteName: "Cameron Wolf",
     locale: "en_US",
@@ -27,9 +27,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cameron Wolf | GTM & Operations Systems Builder",
+    title: "GTM Engineering Portfolio | Cameron Wolf",
     description:
-      "CRM architecture, automation, attribution, AI workflows, customer operations, and growth systems by Cameron Wolf.",
+      "Revenue systems, real constraints, and end-to-end GTM engineering work by Cameron Wolf.",
   },
 };
 
@@ -39,154 +39,194 @@ const personJsonLd = {
   "@id": "https://www.cameronwolf.info/#person",
   name: "Cameron Wolf",
   url: "https://www.cameronwolf.info",
-  jobTitle: "GTM and Operations Systems Builder",
+  jobTitle: "GTM Engineer",
   email: "cameron@cameronwolf.info",
   sameAs: ["https://www.linkedin.com/in/camwolf/", "https://lupine.agency"],
-  worksFor: {
-    "@type": "Organization",
-    name: "Lupine Digital",
-    url: "https://lupine.agency",
-  },
   knowsAbout: [
     "GTM Engineering",
-    "RevOps",
     "CRM Architecture",
+    "Revenue Operations",
     "Marketing Automation",
     "AI Workflows",
-    "Customer Operations",
     "Attribution",
     "Pipeline Analytics",
-    "HubSpot",
-    "Onboarding Systems",
   ],
-};
+} as const;
 
-const proof = [
-  {
-    href: "/case-studies/truv",
-    title: "GTM Infrastructure from Scratch",
-    label: "Truv · Series B SaaS",
-    detail:
-      "CRM architecture, lifecycle automation, enrichment workflows, attribution, and AI-assisted GTM operations.",
-  },
-  {
-    href: "/case-studies/zappyride",
-    title: "Startup to Acquisition",
-    label: "ZappyRide -> J.D. Power",
-    detail:
-      "Brand, content, and GTM systems that helped turn an EV marketplace into an acquisition-ready category authority.",
-  },
-  {
-    href: "/case-studies/sweet-express",
-    title: "Digital Operating System",
-    label: "Sweet Express",
-    detail:
-      "Recruitment portal, social presence, ecommerce, and content workflows that brought a traditional business online.",
-  },
-];
+const personJsonLdHtml = JSON.stringify(personJsonLd).replace(/</g, "\\u003c");
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-      />
-      <Navbar />
+    <div className={styles.page}>
+      <script type="application/ld+json">{personJsonLdHtml}</script>
+      <a className={styles.skipLink} href="#main-content">
+        Skip to content
+      </a>
 
-      <section className="section-light px-6 md:px-[71px] pt-32 pb-20">
-        <div className="max-w-[1400px] mx-auto grid lg:grid-cols-[1fr_420px] gap-12 items-center">
-          <div>
-            <div className="inline-block px-4 py-2 rounded-full bg-maroon/10 text-maroon-light text-sm font-mono mb-6">
-              GTM + OPS SYSTEMS BUILDER
-            </div>
-            <h1 className="text-5xl sm:text-6xl md:text-7xl font-black tracking-tight leading-[0.95] mb-8 text-light-text">
-              CAMERON WOLF
-              <br />
-              <span className="text-maroon-light">BUILDS OPERATING</span>
-              <br />
-              SYSTEMS.
-            </h1>
-            <p className="text-lg text-light-muted leading-relaxed max-w-2xl mb-8">
-              I build the CRM architecture, automation, attribution, AI workflows,
-              onboarding systems, and revenue operations infrastructure that
-              help startups scale without adding more manual work.
-            </p>
-            <div id="contact" className="flex flex-wrap gap-4">
-              <a
-                href="mailto:cameron@cameronwolf.info"
-                className="pill-btn pill-btn-primary"
-              >
-                <Mail size={16} />
-                Email Cameron
-              </a>
-              <a
-                href="https://www.linkedin.com/in/camwolf/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="pill-btn pill-btn-outline"
-              >
-                <Linkedin size={16} />
-                LinkedIn
-              </a>
+      <header className={styles.siteHeader}>
+        <Link className={styles.wordmark} href="/" aria-label="Cameron Wolf, home">
+          CW
+        </Link>
+        <nav className={styles.nav} aria-label="Primary navigation">
+          <a href="#systems">Systems</a>
+          <a href="#proof">Proof</a>
+          <a href="#method">Method</a>
+        </nav>
+        <a className={styles.headerContact} href="mailto:cameron@cameronwolf.info">
+          Email Cameron
+        </a>
+      </header>
+
+      <main id="main-content">
+        <section className={styles.hero} aria-labelledby="hero-title">
+          <h1 id="hero-title" className={styles.nameplate}>
+            <span>CAMERON</span><span aria-hidden="true">.</span><span>WOLF</span>
+          </h1>
+
+          <div className={styles.heroMedia}>
+            <Image
+              className={styles.heroImage}
+              src="/headshot.jpg"
+              alt="Cameron Wolf, GTM engineer and systems builder"
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, 96vw"
+            />
+            <div className={styles.heroCaption}>
+              <span>Cameron Wolf</span>
+              <span>GTM engineer · systems builder</span>
             </div>
           </div>
 
-          <div className="hidden lg:flex justify-center">
-            <HeroHeadshot />
+          <div className={styles.heroStatement}>
+            <p>I build the systems between a good idea and measurable revenue.</p>
+            <div>
+              <span>CRM architecture</span>
+              <span>Automation</span>
+              <span>Attribution</span>
+              <span>Applied AI</span>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="work" className="section-dark py-20 sm:py-28 px-6 md:px-[71px]">
-        <div className="max-w-[1400px] mx-auto">
-          <SectionHeader
-            badge="SELECTED WORK"
-            headline="Proof Behind the Systems"
-            theme="dark"
-          />
-          <div className="grid md:grid-cols-3 gap-6">
-            {proof.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="card-rounded p-6 sm:p-8 bg-[#1a1a22] border border-[#2a2a35] hover:bg-[#1f1f29] hover:border-[#3a3a48] transition-all duration-300"
-              >
-                <div className="flex items-start justify-between gap-4 mb-5">
-                  <p className="text-sm font-mono text-dark-muted">
-                    {item.label}
-                  </p>
-                  <ArrowUpRight size={16} className="text-maroon-light" />
+        <section className={`${styles.manifesto} ${styles.reveal}`} aria-labelledby="principles-title">
+          <div className={styles.manifestoIntro}>
+            <p>What the work has to prove</p>
+            <h2 id="principles-title">A portfolio should explain the business, not decorate the tools.</h2>
+          </div>
+          <div className={styles.principleCloud}>
+            {principles.map((principle) => (
+              <article key={principle.number} className={styles.principle}>
+                <span>{principle.number}</span>
+                <h3>{principle.title}</h3>
+                <p>{principle.body}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="systems" className={styles.chapter} aria-labelledby="systems-title">
+          <div className={styles.chapterHeading}>
+            <h2 id="systems-title">SYSTEMS</h2>
+          </div>
+          <div className={`${styles.chapterIntro} ${styles.reveal}`}>
+            <p>5 builds worth keeping</p>
+            <h3>Revenue infrastructure that survives real inputs, real handoffs, and a bad Tuesday.</h3>
+          </div>
+          <div className={styles.projectRail} tabIndex={0} aria-label="Portfolio systems, scroll horizontally for more">
+            {portfolioProjects.map((project) => (
+              <article key={project.number} className={styles.projectCard}>
+                <div className={styles.projectMeta}>
+                  <span>{project.number}</span>
+                  <span>GTM system</span>
                 </div>
-                <h2 className="text-2xl font-bold text-dark-text mb-4">
-                  {item.title}
-                </h2>
-                <p className="text-sm text-dark-muted leading-relaxed">
-                  {item.detail}
-                </p>
+                <h3>{project.title}</h3>
+                <p>{project.system}</p>
+                <p className={styles.projectOutcome}>{project.outcome}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="proof" className={styles.chapter} aria-labelledby="proof-title">
+          <div className={styles.chapterHeading}>
+            <h2 id="proof-title">PROOF</h2>
+          </div>
+          <div className={`${styles.chapterIntro} ${styles.reveal}`}>
+            <p>Selected work</p>
+            <h3>Built under pressure. Measured in customers, pipeline, and an acquisition.</h3>
+          </div>
+          <div className={styles.proofGrid}>
+            {proof.map((item) => (
+              <Link key={item.href} href={item.href} className={`${styles.proofCard} ${styles.reveal}`}>
+                <span className={styles.proofLogo}>
+                  <Image src={item.logo} alt={`${item.company} logo`} width={160} height={64} />
+                </span>
+                <span className={styles.proofCompany}>{item.company}</span>
+                <h3>{item.result}</h3>
+                <p>{item.detail}</p>
+                <span className={styles.readLink}>Read the case study <span aria-hidden="true">↗</span></span>
               </Link>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      <SkillsMarquee />
+        <section id="method" className={styles.chapter} aria-labelledby="method-title">
+          <div className={styles.chapterHeading}>
+            <h2 id="method-title">METHOD</h2>
+          </div>
+          <div className={`${styles.chapterIntro} ${styles.reveal}`}>
+            <p>How I document a build</p>
+            <h3>Start with the bottleneck. Show the decisions. End with what changed.</h3>
+          </div>
+          <div className={styles.methodGrid}>
+            <ol className={styles.documentationList}>
+              {documentationSteps.map(([title, detail], index) => (
+                <li key={title} className={styles.reveal}>
+                  <span>0{index + 1}</span>
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <aside className={`${styles.technicalRoom} ${styles.reveal}`} aria-labelledby="technical-title">
+              <p>Technical proof, kept in proportion</p>
+              <h3 id="technical-title">Enough depth to ship. Enough judgment to keep it simple.</h3>
+              <dl className={styles.technicalList}>
+                {technicalProof.map(([title, tools]) => (
+                  <div key={title}>
+                    <dt>{title}</dt>
+                    <dd>{tools}</dd>
+                  </div>
+                ))}
+              </dl>
+            </aside>
+          </div>
+        </section>
 
-      <section
-        id="experience"
-        className="section-light py-20 sm:py-28 px-6 md:px-[71px]"
-      >
-        <div className="max-w-[1400px] mx-auto">
-          <SectionHeader
-            badge="EXPERIENCE"
-            headline="Career Timeline"
-            align="center"
-          />
-          <ExperienceTimeline />
-        </div>
-      </section>
+        <section id="contact" className={styles.contact}>
+          <div className={styles.contactCopy}>
+            <p>Available for the right build</p>
+            <h2>Your next GTM hire should leave working systems behind.</h2>
+          </div>
+          <div className={styles.contactDetails}>
+            <p>I architect the CRM, wire the APIs, build the automation, and connect the work to revenue.</p>
+            <div className={styles.contactLinks}>
+              <a href="mailto:cameron@cameronwolf.info">Email Cameron</a>
+              <a href="https://www.linkedin.com/in/camwolf/" target="_blank" rel="noopener noreferrer">
+                LinkedIn <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
 
-      <Footer />
-    </main>
+      <footer className={styles.footer}>
+        <span>© {new Date().getFullYear()} Cameron Wolf</span>
+        <span>GTM engineering · systems · proof</span>
+      </footer>
+    </div>
   );
 }
