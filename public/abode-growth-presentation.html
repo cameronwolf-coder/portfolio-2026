@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abode Money — Growth Lead Case Study</title>
+
+<!-- Fonts (Fontshare + Google) — deliberately NOT Inter/Roboto/Space Grotesk.
+     Zodiak = editorial serif headlines · General Sans = clean body · Space Mono = analyst data -->
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=zodiak@400,700,800&f[]=general-sans@400,500,600,700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap">
+
+<style>
+/* ===========================================
+   THEME TOKENS — change these to change the whole look.
+   All colors go through variables (no raw hex in rules).
+   =========================================== */
+:root{
+    /* Surfaces — structured cool paper, NOT cream. Deep neutral letterbox. */
+    --stage-bg:#191b20;        /* letterbox area around the slide */
+    --slide-bg:#f4f5f7;        /* the paper */
+    --paper-pure:#ffffff;      /* text color on colored fills */
+    --panel:#ffffff;           /* raised card surface */
+
+    /* Ink */
+    --ink:#14181f;             /* headlines / primary text (~13:1 on paper) */
+    --ink-soft:#39414f;        /* secondary text (~8:1 on paper) */
+    --ink-faint:#5b6472;       /* labels only, on paper (~6:1) */
+    --line:#d7dbe1;            /* hairline rules */
+    --line-strong:#b9bfc9;
+
+    /* Semantic accents — each maps to the deck's own logic.
+       Chosen to clear WCAG AA both as text on paper AND under white on the fill. */
+    --paid:#1d4e89;            /* acquisition / paid motion */
+    --paid-tint:#e5edf6;
+    --loss:#a81f12;            /* the leak / measured loss / alert */
+    --loss-tint:#f7e3e0;
+    --asset:#0a6147;           /* durable, owned assets */
+    --asset-tint:#e0efe9;
+
+    /* Type — authored at the 1920×1080 stage size */
+    --font-display:'Zodiak',Georgia,serif;
+    --font-body:'General Sans','Helvetica Neue',sans-serif;
+    --font-mono:'Space Mono',ui-monospace,monospace;
+
+    /* Shadow hierarchy (editorial = restrained) */
+    --shadow-sm:0 1px 2px rgba(20,24,31,.06);
+    --shadow-md:0 10px 30px rgba(20,24,31,.10);
+
+    --ease:cubic-bezier(0.16,1,0.3,1);
+    --dur:0.6s;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+/* --- viewport-base.css (fixed 16:9 stage) — included verbatim --- */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg);}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg);}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg);}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg);}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1;}
+img,video,canvas,svg{max-width:100%;max-height:100%;}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000;}
+@media print{
+    html,body{width:1920px;height:auto;overflow:visible;background:#fff;}
+    .deck-viewport{position:static;overflow:visible;background:#fff;}
+    .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none;}
+    .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always;}
+    .slide:last-child{break-after:auto;page-break-after:auto;}
+    .deck-controls{display:none!important;}
+}
+@media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.2s!important;}
+}
+
+/* ===========================================
+   SLIDE FRAME — shared editorial chrome & layout
+   =========================================== */
+.slide{color:var(--ink);font-family:var(--font-body);}
+.pad{position:absolute;inset:0;padding:96px 120px 104px;display:flex;flex-direction:column;}
+
+/* Chrome (injected by JS): eyebrow top-left, section + page top-right */
+.chrome{position:absolute;top:52px;left:120px;right:120px;display:flex;justify-content:space-between;align-items:center;
+    font-family:var(--font-body);font-weight:600;font-size:16px;letter-spacing:.03em;color:var(--ink-faint);}
+.chrome .sec{color:var(--paid);}
+.chrome::after{content:"";position:absolute;left:0;right:0;top:38px;height:1px;background:var(--line);}
+.slide[data-nochrome] .chrome{display:none;}
+
+/* Typographic system */
+.eyebrow{font-family:var(--font-body);font-weight:600;font-size:21px;letter-spacing:.02em;color:var(--paid);margin-bottom:22px;}
+.eyebrow.loss{color:var(--loss);} .eyebrow.asset{color:var(--asset);}
+.headline{font-family:var(--font-display);font-weight:800;color:var(--ink);line-height:1.3;letter-spacing:-.015em;font-size:60px;max-width:1500px;}
+.headline .em{color:var(--paid);} .headline .em-loss{color:var(--loss);} .headline .em-asset{color:var(--asset);}
+.h-sub{font-family:var(--font-display);font-weight:800;font-size:52px;line-height:1.3;letter-spacing:-.01em;}
+.lead{font-size:30px;line-height:1.5;color:var(--ink-soft);max-width:1320px;}
+.kicker{font-family:var(--font-body);font-weight:600;font-size:18px;letter-spacing:.03em;color:var(--ink-faint);margin-bottom:14px;}
+.body{font-size:26px;line-height:1.5;color:var(--ink-soft);}
+.mono{font-family:var(--font-mono);}
+
+/* Utility layout */
+.grow{flex:1;} .row{display:flex;} .col{display:flex;flex-direction:column;}
+.between{justify-content:space-between;} .center{align-items:center;}
+.mt-a{margin-top:auto;}
+
+/* Cards */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:44px 46px;box-shadow:var(--shadow-sm);}
+.card .card-k{font-family:var(--font-body);font-weight:600;font-size:17px;letter-spacing:.03em;color:var(--ink-faint);margin-bottom:18px;}
+.card .card-t{font-family:var(--font-display);font-weight:700;font-size:34px;line-height:1.3;color:var(--ink);margin-bottom:20px;}
+/* Semantic color via a small dot on the label — not a side-tab border */
+.card .card-k::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--ink-soft);margin-right:12px;vertical-align:middle;position:relative;top:-2px;}
+.card.paid .card-k::before{background:var(--paid);} .card.loss .card-k::before{background:var(--loss);} .card.asset .card-k::before{background:var(--asset);}
+
+/* Bullet lists — deliberately varied, not uniform */
+.list{list-style:none;display:flex;flex-direction:column;gap:16px;}
+.list li{position:relative;padding-left:34px;font-size:24px;line-height:1.42;color:var(--ink-soft);}
+.list li::before{content:"";position:absolute;left:0;top:13px;width:14px;height:2px;background:var(--line-strong);}
+.list.paid li::before{background:var(--paid);} .list.loss li::before{background:var(--loss);} .list.asset li::before{background:var(--asset);}
+.list.num{counter-reset:n;}
+.list.num li{padding-left:52px;}
+.list.num li::before{counter-increment:n;content:counter(n);top:0;width:auto;height:auto;background:none;
+    font-family:var(--font-mono);font-weight:700;font-size:20px;color:var(--paid);}
+strong{color:var(--ink);font-weight:600;}
+
+/* Chips & pills */
+.chip{display:inline-flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:999px;
+    padding:16px 26px;font-weight:600;font-size:22px;color:var(--ink);box-shadow:var(--shadow-sm);}
+.chip .dot{width:12px;height:12px;border-radius:50%;background:var(--loss);}
+
+/* Pull quote — serif statement carries it; no side-tab border */
+.pull{font-family:var(--font-display);font-weight:700;font-size:34px;line-height:1.38;color:var(--ink);max-width:1300px;}
+.pull.loss{color:var(--loss);} .pull.asset{color:var(--asset);}
+
+/* Data table */
+.tbl{width:100%;border-collapse:collapse;font-size:25px;}
+.tbl th{font-family:var(--font-body);font-weight:600;font-size:17px;letter-spacing:.03em;color:var(--ink-faint);
+    text-align:left;padding:18px 24px;border-bottom:2px solid var(--line-strong);}
+.tbl td{padding:20px 24px;border-bottom:1px solid var(--line);color:var(--ink-soft);}
+.tbl td.n,.tbl th.n{text-align:right;font-family:var(--font-mono);}
+.tbl tr.flag td{background:var(--loss);color:var(--paper-pure);font-weight:600;}
+.tbl tr.flag td .big{color:var(--paper-pure);font-weight:700;}
+.tbl .best{color:var(--asset);font-weight:700;}
+
+/* Semantic solid fills — white text only (never gray on color) */
+.fill{color:var(--paper-pure);border-radius:16px;padding:40px 44px;}
+.fill.paid{background:var(--paid);} .fill.loss{background:var(--loss);} .fill.asset{background:var(--asset);}
+.fill .fk{font-weight:600;font-size:16px;letter-spacing:.12em;text-transform:uppercase;opacity:.9;margin-bottom:14px;}
+.fill .ft{font-family:var(--font-display);font-weight:700;font-size:32px;line-height:1.32;}
+
+/* Mono blocks (prototype / flow) */
+.pre{font-family:var(--font-mono);font-size:24px;line-height:1.65;color:var(--ink);background:var(--panel);
+    border:1px solid var(--line);border-radius:16px;padding:40px 44px;white-space:pre;box-shadow:var(--shadow-sm);}
+.pre .muted{color:var(--ink-faint);} .pre .loss{color:var(--loss);} .pre .asset{color:var(--asset);} .pre .paid{color:var(--paid);}
+
+/* Phone mockup (slide: first test) — real result screen, not a diagram */
+.phone{width:376px;margin:0 auto;background:#14181f;border-radius:46px;padding:14px;box-shadow:0 24px 60px rgba(20,24,31,.28);}
+.phone-screen{background:var(--paper-pure);border-radius:34px;overflow:hidden;}
+.prototype-phone{position:relative;width:334px;height:694px;overflow:hidden;}
+.prototype-phone::after{content:"LIVE · TAP THROUGH";position:absolute;right:20px;bottom:18px;z-index:2;
+    font-family:var(--font-mono);font-size:13px;letter-spacing:.08em;color:var(--paper-pure);
+    background:rgba(20,24,31,.88);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 12px;pointer-events:none;}
+.prototype-widget{display:block;width:390px;height:844px;border:0;border-radius:34px;background:var(--paper-pure);
+    transform:scale(.785);transform-origin:top left;}
+.ps-top{display:flex;align-items:center;gap:10px;padding:24px 26px 4px;color:var(--ink-faint);font-weight:600;font-size:18px;}
+.ps-body{padding:6px 28px 20px;}
+.ps-k{font-size:17px;color:var(--ink-faint);margin-top:8px;}
+.ps-hero{font-family:var(--font-display);font-weight:800;font-size:47px;color:var(--ink);line-height:1.3;letter-spacing:-.01em;}
+.ps-lines{margin:12px 0 14px;}
+.mrow{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 2px;border-bottom:1px solid var(--line);font-size:20px;color:var(--ink-soft);}
+.mrow .v{font-family:var(--font-mono);color:var(--ink);}
+.mrow.net{font-weight:600;color:var(--ink);border-bottom:none;}
+.mrow.net .v{color:var(--asset);font-weight:700;}
+.ps-deadline{display:inline-flex;gap:8px;background:var(--loss-tint);color:var(--loss);font-weight:600;font-size:18px;padding:9px 18px;border-radius:10px;}
+.ps-checks{list-style:none;margin:14px 0;display:flex;flex-direction:column;gap:8px;font-size:19px;color:var(--ink-soft);}
+.ps-checks li::before{content:"\2713\00a0\00a0";color:var(--asset);font-weight:700;}
+.ps-cta{background:var(--asset);color:var(--paper-pure);text-align:center;font-weight:700;font-size:22px;padding:16px;border-radius:15px;}
+.ps-pay{text-align:center;font-size:16px;color:var(--ink-faint);margin-top:10px;}
+
+/* ===========================================
+   TITLE SLIDE
+   =========================================== */
+.title-slide .pad{padding:150px 120px 120px;}
+.title-slide .eyebrow{font-size:22px;}
+.title-slide .headline{font-size:68px;max-width:1500px;margin-bottom:40px;}
+.title-slide .sub{font-size:32px;color:var(--ink-soft);max-width:1200px;line-height:1.4;}
+.byline{margin-top:56px;font-size:24px;color:var(--ink);}
+.byline .role{color:var(--ink-faint);}
+/* 45-day timeline with ten county ticks */
+.timeline{margin-top:auto;position:relative;height:120px;}
+.timeline .bar{position:absolute;left:0;right:0;top:60px;height:4px;background:var(--ink);}
+.timeline .fill45{position:absolute;left:0;width:34%;top:58px;height:8px;background:var(--paid);border-radius:4px;}
+.timeline .lbl{position:absolute;top:0;font-family:var(--font-mono);font-size:20px;color:var(--ink-soft);}
+.timeline .l0{left:0;} .timeline .l45{left:34%;transform:translateX(-50%);color:var(--paid);} .timeline .lend{right:0;}
+.timeline .ticks{position:absolute;left:0;right:0;top:78px;display:flex;justify-content:space-between;}
+.timeline .tick{width:2px;height:22px;background:var(--asset);opacity:.55;}
+.timeline .cty{position:absolute;right:0;top:94px;font-family:var(--font-mono);font-size:17px;color:var(--asset);}
+
+/* ===========================================
+   REVEAL ANIMATION (one orchestrated moment per slide)
+   =========================================== */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease);}
+.slide.visible .reveal{opacity:1;transform:translateY(0);}
+.slide.visible .reveal:nth-child(1){transition-delay:.06s;}
+.slide.visible .reveal:nth-child(2){transition-delay:.14s;}
+.slide.visible .reveal:nth-child(3){transition-delay:.22s;}
+.slide.visible .reveal:nth-child(4){transition-delay:.30s;}
+.slide.visible .reveal:nth-child(5){transition-delay:.38s;}
+.slide.visible .reveal:nth-child(6){transition-delay:.46s;}
+.d1{transition-delay:.1s!important;} .d2{transition-delay:.2s!important;} .d3{transition-delay:.3s!important;}
+
+/* ===========================================
+   PRESENTATION CHROME (progress + edit)
+   =========================================== */
+.progress{position:fixed;left:0;top:0;height:4px;width:100%;background:var(--paid);z-index:1000;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease);}
+.pageflag{position:fixed;right:26px;bottom:22px;z-index:1000;font-family:var(--font-mono);font-size:16px;color:var(--paper-pure);
+    background:var(--ink);padding:8px 14px;border-radius:999px;}
+.edit-hotzone{position:fixed;top:0;left:0;width:80px;height:80px;z-index:10000;cursor:pointer;}
+.edit-toggle{position:fixed;top:18px;left:18px;z-index:10001;opacity:0;pointer-events:none;transition:opacity .3s ease;
+    border:none;background:var(--ink);color:var(--paper-pure);width:46px;height:46px;border-radius:12px;font-size:20px;cursor:pointer;}
+.edit-toggle.show,.edit-toggle.active{opacity:1;pointer-events:auto;}
+.edit-toggle.active{background:var(--paid);}
+body.editing [contenteditable]{outline:2px dashed var(--paid);outline-offset:4px;border-radius:4px;}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+<!-- ========== SLIDE 1 — TITLE ==========
+ Talk track: "We have three plausible growth motions, one short annual window, and no ability
+ to run all three well at once. My recommendation is concentrated paid acquisition, anchored in
+ Meta, paired with a post-estimate conversion experiment and a reusable county data layer." -->
+<section class="slide title-slide active" data-nochrome data-sec="Case Study">
+    <div class="pad">
+        <div class="eyebrow reveal">Abode Money · Growth Lead Case Study</div>
+        <h1 class="headline reveal">Launch property-tax appeals in <span class="em-asset">10 new counties</span>, in 45 days.</h1>
+        <p class="sub reveal">A growth plan for launching property-tax appeals across ten new counties.</p>
+        <div class="byline reveal"><strong>Cameron Wolf</strong> &nbsp;·&nbsp; <span class="role">Growth Lead Case Study</span></div>
+        <div class="timeline reveal">
+            <span class="lbl l0">Day 0</span>
+            <span class="lbl l45">Day 45 · appeal deadline</span>
+            <span class="lbl lend">Next season</span>
+            <div class="bar"></div>
+            <div class="fill45"></div>
+            <div class="ticks">
+                <div class="tick"></div><div class="tick"></div><div class="tick"></div><div class="tick"></div><div class="tick"></div>
+                <div class="tick"></div><div class="tick"></div><div class="tick"></div><div class="tick"></div><div class="tick"></div>
+            </div>
+            <span class="cty">10 counties, one repeatable template →</span>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SLIDE 2 — Two Decisions, One System ==========
+ Talk track: "The assignment contains two questions, but they connect. Better acquisition does not
+ matter if the post-estimate decision remains unclear. Better conversion does not matter if we
+ cannot generate qualified county traffic before the deadline." -->
+<section class="slide" data-sec="The Frame">
+    <div class="pad">
+        <div class="eyebrow reveal">The two problems</div>
+        <h2 class="headline reveal" style="font-size:54px;">Two things to fix: the <span class="em-loss">drop-off after the estimate</span>, and which channel to scale.</h2>
+        <div class="row reveal" style="gap:40px;margin-top:52px;align-items:stretch;">
+            <div class="card loss" style="flex:1;">
+                <div class="card-k">Problem 1: the drop-off</div>
+                <div class="card-t">Most people quit right<br>when we ask for payment</div>
+                <ul class="list loss">
+                    <li>Mobile is 68% of traffic and converts at roughly half the desktop rate</li>
+                    <li>41% of estimates project less than $400 in savings</li>
+                    <li><strong>First test:</strong> a mobile-first result page that clarifies savings, fee, net value, deadline, and next step</li>
+                </ul>
+            </div>
+            <div class="card paid" style="flex:1;">
+                <div class="card-k">Problem 2: the channel</div>
+                <div class="card-t">Start with paid ads,<br>one channel</div>
+                <ul class="list paid">
+                    <li>Anchor in Meta's existing advantage</li>
+                    <li>Use public assessment data to prioritize, localize, and personalize</li>
+                    <li><strong>Why:</strong> the 45-day window rewards fast, controllable learning</li>
+                </ul>
+            </div>
+        </div>
+        <div class="reveal" style="margin:36px auto 0;">
+            <div class="fill asset" style="text-align:center;padding:26px 60px;">
+                <div class="fk" style="margin-bottom:6px;">Both feed</div>
+                <div class="ft">The reusable county machine</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SLIDE 3 — The Constraint Changes the Strategy ==========
+ Talk track: "This is why I do not lead with SEO even though it may become an important moat.
+ The annual deadline makes delayed learning unusually expensive." -->
+<section class="slide" data-sec="The Constraint">
+    <div class="pad">
+        <div class="eyebrow loss reveal">Why the deadline drives the plan</div>
+        <h2 class="headline reveal">Miss the 45-day window, and the next chance is <span class="em-loss">a full year away</span>.</h2>
+        <div class="row reveal" style="gap:56px;margin-top:48px;">
+            <div class="col" style="flex:1.1;gap:30px;">
+                <div>
+                    <div class="kicker">The tempting question</div>
+                    <div class="pull">Which channel is best over the long run?</div>
+                </div>
+                <div>
+                    <div class="kicker">The one that actually matters</div>
+                    <div class="pull loss">Which channel shows us fastest if it's working, while we still have time?</div>
+                </div>
+                <!-- 45-day window then 11-month gray zone -->
+                <div style="margin-top:8px;">
+                    <div class="kicker">Learning window</div>
+                    <div class="row" style="height:64px;border-radius:10px;overflow:hidden;">
+                        <div style="width:12%;background:var(--paid);color:var(--paper-pure);display:flex;align-items:center;justify-content:center;padding:0 18px;font-family:var(--font-mono);font-size:18px;">45d</div>
+                        <div style="flex:1;background:var(--line-strong);color:var(--ink);display:flex;align-items:center;padding:0 26px;font-family:var(--font-mono);font-size:18px;">11 months you cannot get back</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col" style="flex:1;gap:34px;">
+                <div>
+                    <div class="kicker">How we're choosing</div>
+                    <ul class="list num paid">
+                        <li>Time to signal</li>
+                        <li>Control inside the appeal window</li>
+                        <li>Repeatability across counties</li>
+                        <li>Speed of detecting a bad bet</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="kicker">What we're ignoring for now</div>
+                    <ul class="list">
+                        <li>Theoretical compounding that arrives after the season</li>
+                        <li>Perfect offline attribution</li>
+                        <li>A CAC target without contribution-margin inputs</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SLIDE 4 — The Largest Actionable Leak ==========
+ Talk track: "Email-to-paid is the largest measured leak, but it is a symptom. Before treating it
+ as a copy problem, I would separate device, savings band, and acquisition source." -->
+<section class="slide" data-sec="The Leak">
+    <div class="pad">
+        <div class="eyebrow loss reveal">Where we lose people</div>
+        <h2 class="headline reveal">Our biggest drop-off: people give us their email, then <span class="em-loss">don't pay</span>.</h2>
+        <div class="row reveal" style="gap:56px;margin-top:46px;align-items:flex-start;">
+            <table class="tbl" style="flex:1.4;">
+                <thead><tr><th>Step</th><th class="n">Conversion</th><th class="n">Users lost</th></tr></thead>
+                <tbody>
+                    <tr><td>Sessions → address</td><td class="n">71.8%</td><td class="n">3,500</td></tr>
+                    <tr><td>Address → estimate</td><td class="n">68.5%</td><td class="n">2,800</td></tr>
+                    <tr><td>Estimate → email</td><td class="n">68.9%</td><td class="n">1,900</td></tr>
+                    <tr class="flag"><td>Email → paid</td><td class="n"><span class="big">7.4%</span></td><td class="n"><span class="big">3,890</span></td></tr>
+                    <tr class="flag"><td>Session → paid</td><td class="n"><span class="big">2.5%</span></td><td class="n">—</td></tr>
+                </tbody>
+            </table>
+            <div class="col" style="flex:1;gap:26px;">
+                <div class="kicker">Why it's happening</div>
+                <ul class="list loss">
+                    <li>Low perceived net value for smaller estimates</li>
+                    <li>Mobile usability or payment friction</li>
+                    <li>Insufficient trust at the moment money is requested</li>
+                    <li>Traffic-quality differences hidden by aggregate reporting</li>
+                </ul>
+                <div class="row" style="gap:16px;flex-wrap:wrap;margin-top:6px;">
+                    <span class="chip"><span class="dot"></span>68% mobile · ~½ desktop conversion</span>
+                    <span class="chip"><span class="dot"></span>41% under $400 projected savings</span>
+                </div>
+                <div class="body" style="font-size:19px;margin-top:6px;"><strong>Also worth testing:</strong> the email gate sits before people see their full savings. Asking for email before the payoff is its own friction. Test showing the estimate first, gate later.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SLIDE 5 — First Experiment ==========
+ Talk track: "The prototype is intentionally narrow. It tests the most consequential decision point
+ without requiring a large platform build." -->
+<section class="slide" data-sec="First Experiment">
+    <div class="pad">
+        <div class="eyebrow reveal">The first test</div>
+        <h2 class="headline reveal" style="font-size:54px;">First test: a results page that makes the <span class="em">savings and deadline</span> obvious.</h2>
+        <div class="row reveal" style="gap:48px;margin-top:44px;align-items:flex-start;">
+            <div style="flex:1;">
+                <div class="phone prototype-phone">
+                    <iframe class="prototype-widget"
+                        src="./abode-money-mobile-prototype.html#embed=1"
+                        title="Interactive Abode Money homeowner appeal prototype"
+                        loading="eager"></iframe>
+                </div>
+            </div>
+            <div class="col" style="flex:1;gap:26px;">
+                <div>
+                    <div class="kicker">Test design</div>
+                    <ul class="list paid">
+                        <li>Randomize estimate viewers into control and treatment</li>
+                        <li>Stratify by mobile/desktop, savings band, and source</li>
+                        <li>Shorten payment with Apple Pay / Google Pay where supported</li>
+                    </ul>
+                </div>
+                <div class="row" style="gap:20px;">
+                    <div class="fill paid" style="flex:1;padding:24px 28px;">
+                        <div class="fk">Primary score</div>
+                        <div class="ft" style="font-size:24px;">Estimate shown → paid within seven days</div>
+                    </div>
+                    <div class="fill loss" style="flex:1;padding:24px 28px;">
+                        <div class="fk">Kill</div>
+                        <div class="ft" style="font-size:22px;">Stop if the gain vanishes after controlling for band &amp; source, or downstream costs erase the lift</div>
+                    </div>
+                </div>
+                <div class="body" style="font-size:20px;"><strong>Guardrails:</strong> refunds, chargebacks, ineligible filings, support burden, estimate accuracy.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SLIDE — Unit Economics (CAC / payback) ==========
+ Talk track: "The reason I fix conversion before scaling traffic is not a hunch — it's the math.
+ At today's 2.5% pay rate, a paid customer costs about $100 against roughly $59 of contribution.
+ We're underwater. The results-page test is what moves the pay rate to ~4% and CAC to ~$62,
+ at breakeven — with renewal and the future homeowner-cost product as the margin. These are
+ illustrative until we have contribution-margin and refund data." -->
+<section class="slide" data-sec="Unit Economics">
+    <div class="pad">
+        <div class="eyebrow loss reveal">The unit economics</div>
+        <h2 class="headline reveal" style="font-size:54px;">Right now, a paid customer costs more than they're <span class="em-loss">worth</span>.</h2>
+        <div class="row reveal" style="gap:38px;margin-top:44px;align-items:stretch;">
+            <div class="card" style="flex:1;">
+                <div class="card-k">What a customer is worth</div>
+                <div class="ps-lines" style="margin:8px 0 0;">
+                    <div class="mrow"><span>Filing fee (revenue)</span><span class="v">$99</span></div>
+                    <div class="mrow"><span>Fulfillment per filing</span><span class="v">&minus;$30</span></div>
+                    <div class="mrow"><span>Refunds &amp; chargebacks (~10%)</span><span class="v">&minus;$10</span></div>
+                    <div class="mrow net"><span>Contribution per filing</span><span class="v">&asymp; $59</span></div>
+                </div>
+            </div>
+            <div class="card" style="flex:1.15;">
+                <div class="card-k">What a customer costs to acquire</div>
+                <div class="body" style="font-size:21px;margin-bottom:18px;"><strong>CAC = cost per click &divide; share who pay.</strong></div>
+                <div class="row" style="gap:18px;">
+                    <div class="fill loss" style="flex:1;padding:26px 28px;">
+                        <div class="fk">Today · 2.5% pay</div>
+                        <div class="ft mono" style="font-size:44px;">$100</div>
+                        <div style="font-size:18px;margin-top:8px;">$2.50 &divide; 2.5%. Underwater by ~$41.</div>
+                    </div>
+                    <div class="fill asset" style="flex:1;padding:26px 28px;">
+                        <div class="fk">After the fix · 4% pay</div>
+                        <div class="ft mono" style="font-size:44px;">$62</div>
+                        <div style="font-size:18px;margin-top:8px;">$2.50 &divide; 4.0%. At breakeven.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="reveal" style="margin-top:30px;">
+            <div class="pull">Fixing conversion is what makes paid acquisition solvent. Renewal and the future homeowner product are the margin.</div>
+            <div class="body" style="font-size:16px;color:var(--ink-faint);margin-top:12px;">Illustrative. Assumes $2.50 CPC, $30 fulfillment, 10% refunds; real targets set once contribution-margin data is in.</div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SLIDE 6 — Why Meta Leads ==========
+ Talk track: "The lesson is not that Meta is always the answer. It is that channel diversification
+ should follow validated learning, not replace it." -->
+<section class="slide" data-sec="The Motion">
+    <div class="pad">
+        <div class="eyebrow reveal">Why Meta leads</div>
+        <h2 class="headline reveal" style="font-size:54px;">Start with Meta: it already <span class="em">turned strangers into customers</span>.</h2>
+        <div class="row reveal" style="gap:56px;margin-top:44px;align-items:flex-start;">
+            <div class="col" style="flex:1;gap:22px;">
+                <div class="kicker">What we already know</div>
+                <ul class="list paid">
+                    <li>Meta helped take Abode from zero to Series A</li>
+                    <li>Current homeowner audience reportedly has a median age of 58+</li>
+                    <li>Meta's audience maps well to that customer base</li>
+                    <li>About 5,000 site visitors a day, enough to test fast</li>
+                </ul>
+                <div class="body" style="font-size:20px;margin-top:8px;"><strong>How to use these:</strong> they're starting points, not finished ads. Test lots of versions of each angle.</div>
+            </div>
+            <div class="col" style="flex:1.05;gap:24px;">
+                <div class="kicker">Two ad angles that work</div>
+                <div class="row" style="gap:22px;">
+                    <div class="card" style="flex:1;padding:32px 34px;">
+                        <div class="card-k">Pain made specific</div>
+                        <div class="pull loss" style="font-size:27px;border-width:4px;padding-left:24px;">"Your county may be charging you too much."</div>
+                    </div>
+                    <div class="card" style="flex:1;padding:32px 34px;">
+                        <div class="card-k">Curiosity, fast payoff</div>
+                        <div class="pull" style="font-size:27px;border-width:4px;padding-left:24px;">"Find out what you could save in about 30 seconds."</div>
+                    </div>
+                </div>
+                <!-- channel hierarchy: Meta leads, others follow -->
+                <div class="row center" style="gap:16px;margin-top:6px;flex-wrap:wrap;">
+                    <span class="chip" style="background:var(--paid);color:var(--paper-pure);border-color:var(--paid);font-size:24px;">Meta leads</span>
+                    <span class="body" style="font-size:22px;color:var(--ink-faint);">then</span>
+                    <span class="chip" style="font-size:19px;">Google</span>
+                    <span class="chip" style="font-size:19px;">Mail</span>
+                    <span class="chip" style="font-size:19px;">YouTube</span>
+                    <span class="chip" style="font-size:19px;">TikTok</span>
+                </div>
+                <div class="body" style="font-size:19px;margin-top:4px;"><strong>If Meta fatigues in a county</strong> (CPM climbs or CTR drops in the first 10 days), Google Search on "property tax appeal [county]" is backup #1. It catches people already looking.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SLIDE 7 — The County Machine ==========
+ Talk track: "County one should be a thin working template, not a one-off campaign. County eleven
+ should mostly require configuration, not reinvention." -->
+<section class="slide" data-sec="The Asset">
+    <div class="pad">
+        <div class="eyebrow asset reveal">The county machine</div>
+        <h2 class="headline reveal" style="font-size:56px;">Build the county playbook <span class="em-asset">once</span>, then reuse it ten times.</h2>
+        <div class="row reveal" style="gap:48px;margin-top:40px;align-items:flex-start;">
+            <div class="pre" style="flex:1;font-size:21px;line-height:1.5;">County assessment data
+        <span class="muted">↓</span>
+High-opportunity ZIP &amp; property cohorts
+        <span class="muted">↓</span>
+<span class="paid">Meta + Search creative by assessment pattern</span>
+        <span class="muted">↓</span>
+Addressable mail + selective local reinforcement
+        <span class="muted">↓</span>
+County-specific landing page
+        <span class="muted">↓</span>
+Address → estimate → <span class="loss">clear decision</span> → purchase
+        <span class="muted">↓</span>
+<span class="asset">Appeal filed</span></div>
+            <div class="col" style="flex:1;gap:28px;">
+                <div>
+                    <div class="kicker">What public data does</div>
+                    <ul class="list num asset">
+                        <li><strong>Prioritizes:</strong> where likely appeal value is concentrated</li>
+                        <li><strong>Localizes:</strong> which assessment pattern and deadline to communicate</li>
+                        <li><strong>Personalizes:</strong> what becomes useful once an address is entered</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="kicker">What we reuse in every county</div>
+                    <ul class="list asset" style="gap:10px;">
+                        <li>Normalized assessment-data schema · county config for dates &amp; rules</li>
+                        <li>Creative matrix with local variables · landing/result-page components</li>
+                        <li>Lifecycle triggers · funnel &amp; unit-economics dashboard</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SLIDE 8 — Physical Works as a System ==========
+ Talk track: "Offline attribution will never be perfect. The right question is whether the combined
+ geography produces incremental paid filings at acceptable economics." -->
+<section class="slide" data-sec="Physical Channel">
+    <div class="pad">
+        <div class="eyebrow reveal">How to test mail</div>
+        <h2 class="headline reveal" style="font-size:54px;">Test mail with digital backup, then <span class="em">measure it by ZIP code</span>.</h2>
+        <div class="row reveal" style="gap:32px;margin-top:44px;align-items:stretch;">
+            <div class="card asset" style="flex:1;">
+                <div class="card-k">Why test mail</div>
+                <ul class="list asset">
+                    <li>It can reach a specific property address</li>
+                    <li>Assessment data prioritizes high-value parcels</li>
+                    <li>Property context and deadline create relevance</li>
+                </ul>
+            </div>
+            <div class="card loss" style="flex:1;">
+                <div class="card-k">Why not mail alone</div>
+                <ul class="list loss">
+                    <li>One touch may not create enough trust</li>
+                    <li>Response attribution understates assisted impact</li>
+                    <li>A standalone rollout makes failure hard to diagnose</li>
+                </ul>
+            </div>
+            <div class="card paid" style="flex:1.15;">
+                <div class="card-k">Pilot design</div>
+                <div class="body" style="font-size:22px;margin-bottom:14px;"><strong>Treatment:</strong> mail + Meta/Search support + selective local OOH.<br><strong>Control:</strong> current digital mix, no mail/OOH.</div>
+                <ul class="list paid" style="gap:10px;">
+                    <li>Matched ZIP-cluster or DMA-level incrementality</li>
+                    <li>Paid filings per eligible household · CAC &amp; contribution margin</li>
+                    <li>PURLs, QR &amp; codes as diagnostics — not the sole attribution model</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SLIDE 9 — Thirty Days to a Repeatable Answer ==========
+ Talk track: "The deliverable by day 30 is not a polished national engine. It is a falsifiable answer
+ and a county template that can be reused." -->
+<section class="slide" data-sec="The 30 Days">
+    <div class="pad">
+        <div class="eyebrow reveal">The first 30 days</div>
+        <h2 class="headline reveal">The 30-day loop: <span class="em">ship, watch, talk, adjust</span>.</h2>
+        <div class="row reveal" style="gap:26px;margin-top:50px;align-items:stretch;">
+            <div class="card paid" style="flex:1;padding:34px 32px;">
+                <div class="mono" style="color:var(--paid);font-weight:700;font-size:22px;margin-bottom:8px;">01 · SHIP</div>
+                <div class="card-t" style="font-size:26px;margin-bottom:16px;">Days 1–3 · baseline</div>
+                <ul class="list" style="gap:12px;font-size:21px;">
+                    <li>Validate analytics &amp; payment events</li>
+                    <li>Launch county page, Search &amp; Meta creative</li>
+                    <li>Separate device &amp; savings-band reporting</li>
+                    <li>Speak with early buyers &amp; abandoners</li>
+                </ul>
+            </div>
+            <div class="card loss" style="flex:1;padding:34px 32px;">
+                <div class="mono" style="color:var(--loss);font-weight:700;font-size:22px;margin-bottom:8px;">02 · DIAGNOSE</div>
+                <div class="card-t" style="font-size:26px;margin-bottom:16px;">Days 4–10 · friction</div>
+                <ul class="list" style="gap:12px;font-size:21px;">
+                    <li>Cut obvious losers</li>
+                    <li>Inspect address &amp; estimate failures</li>
+                    <li>Launch mobile decision-page test</li>
+                    <li>Activate deadline-based recovery</li>
+                </ul>
+            </div>
+            <div class="card" style="flex:1;padding:34px 32px;">
+                <div class="mono" style="color:var(--ink-soft);font-weight:700;font-size:22px;margin-bottom:8px;">03 · CONCENTRATE</div>
+                <div class="card-t" style="font-size:26px;margin-bottom:16px;">Days 11–20 · learning</div>
+                <ul class="list" style="gap:12px;font-size:21px;">
+                    <li>Shift spend to winning segment × creative pairs</li>
+                    <li>Ship the next iteration from feedback</li>
+                    <li>Launch one bounded mail test w/ matched control</li>
+                </ul>
+            </div>
+            <div class="card asset" style="flex:1;padding:34px 32px;">
+                <div class="mono" style="color:var(--asset);font-weight:700;font-size:22px;margin-bottom:8px;">04 · DECIDE</div>
+                <div class="card-t" style="font-size:26px;margin-bottom:16px;">Days 21–30 · scale call</div>
+                <ul class="list" style="gap:12px;font-size:21px;">
+                    <li>Lock the winning hook &amp; funnel treatment</li>
+                    <li>Determine what repeats across counties</li>
+                    <li>Scale, revise, or stop before the window closes</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SLIDE 10 — The Appeal Is the Wedge ==========
+ Talk track: "The point is not to force the future category into the first product experience. It is
+ to structure today's growth system so that winning the immediate appeal also creates the data and
+ trust needed for the larger relationship." -->
+<section class="slide" data-sec="The Wedge">
+    <div class="pad">
+        <div class="eyebrow asset reveal">Where this goes next</div>
+        <h2 class="headline reveal" style="font-size:54px;">Winning appeals now sets up a <span class="em-asset">much bigger homeowner product</span> later.</h2>
+        <div class="row reveal" style="gap:40px;margin-top:44px;align-items:stretch;">
+            <div class="fill paid" style="flex:1;">
+                <div class="fk">Today</div>
+                <div class="ft" style="font-size:27px;">Help homeowners understand whether they are over-assessed, and file before the deadline.</div>
+            </div>
+            <div class="card asset" style="flex:1.2;">
+                <div class="card-k">What the launch leaves behind</div>
+                <ul class="list asset" style="gap:10px;font-size:22px;">
+                    <li>Property &amp; assessment context · permissioned homeowner relationship</li>
+                    <li>Trust earned through a completed outcome</li>
+                    <li>Lifecycle &amp; communication infrastructure</li>
+                    <li>A clearer model of homeowner savings intent</li>
+                </ul>
+            </div>
+            <div class="fill asset" style="flex:1;">
+                <div class="fk">Tomorrow</div>
+                <div class="ft" style="font-size:26px;">Help the same homeowner reduce the $30k–$40k spent beyond the mortgage — tax, insurance, utilities, and more.</div>
+            </div>
+        </div>
+        <div class="reveal" style="margin-top:36px;">
+            <div class="pull asset" style="font-size:30px;">The whole idea: learn fast, fix the checkout before spending more on ads, and make every ad dollar leave behind something we own.</div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SLIDE 11 — Appendix A: Data Trust Checklist ========== -->
+<section class="slide" data-sec="Appendix A">
+    <div class="pad">
+        <div class="eyebrow reveal">Appendix A — Data trust checklist</div>
+        <h2 class="headline reveal" style="font-size:52px;">Before trusting the funnel numbers, <span class="em">sanity-check the data</span>.</h2>
+        <div class="row reveal" style="gap:56px;margin-top:52px;">
+            <ul class="list" style="flex:1;font-size:25px;gap:20px;">
+                <li>Sessions versus users versus events</li>
+                <li>Duplicate users across steps</li>
+                <li>Correct event sequence and timestamps</li>
+                <li>Conversion lag and cohort maturity</li>
+            </ul>
+            <ul class="list" style="flex:1;font-size:25px;gap:20px;">
+                <li>Device × source × savings-band cuts</li>
+                <li>Mobile speed, browser, and payment errors</li>
+                <li>Estimate accuracy and eligibility</li>
+                <li>Purchase, refund, chargeback &amp; completed-filing reconciliation</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SLIDE 12 — Appendix B: Recovery Journey ========== -->
+<section class="slide" data-sec="Appendix B">
+    <div class="pad">
+        <div class="eyebrow reveal">Appendix B — Recovery journey</div>
+        <h2 class="headline reveal" style="font-size:50px;">Keep emailing the lead until the deadline, <span class="em-asset">with a reason each time</span>.</h2>
+        <table class="tbl reveal" style="margin-top:40px;font-size:24px;">
+            <thead><tr><th style="width:32%;">Timing</th><th>Message</th></tr></thead>
+            <tbody>
+                <tr><td class="mono">Immediately</td><td>Estimate, net value after fee, direct checkout link</td></tr>
+                <tr><td class="mono">24 hours</td><td>What Abode handles</td></tr>
+                <tr><td class="mono">Three days</td><td>Local proof or appeal example</td></tr>
+                <tr><td class="mono">14 days before</td><td>Deadline reminder</td></tr>
+                <tr><td class="mono">Seven days before</td><td>One week left</td></tr>
+                <tr><td class="mono">Three days before</td><td>Short urgency message</td></tr>
+                <tr class="flag"><td class="mono">Final eligible day</td><td>Last call — only if Abode can still file</td></tr>
+            </tbody>
+        </table>
+        <div class="body reveal" style="font-size:21px;margin-top:22px;">Suppress after purchase, ineligibility, unsubscribe, or operational filing cutoff.</div>
+    </div>
+</section>
+
+<!-- ========== SLIDE 13 — Appendix C: Motion Decision Matrix ========== -->
+<section class="slide" data-sec="Appendix C">
+    <div class="pad">
+        <div class="eyebrow reveal">Appendix C — Motion decision matrix</div>
+        <h2 class="headline reveal" style="font-size:52px;">Why <span class="em">paid ads</span> win the 45-day window.</h2>
+        <table class="tbl reveal" style="margin-top:44px;font-size:24px;">
+            <thead><tr><th style="width:30%;">Dimension</th><th>Paid, concentrated</th><th>Owned demand</th><th>Borrowed distribution</th></tr></thead>
+            <tbody>
+                <tr><td>Time to signal</td><td class="best">Best</td><td>Weak</td><td>Medium</td></tr>
+                <tr><td>Control in the window</td><td class="best">Best</td><td>Weak</td><td>Medium</td></tr>
+                <tr><td>Attribution</td><td class="best">Best</td><td>Strong once mature</td><td>Weak</td></tr>
+                <tr><td>Repeatability</td><td class="best">Strong with templates</td><td>Strong eventually</td><td>Uneven</td></tr>
+                <tr><td>Long-term compounding</td><td>Weak</td><td class="best">Best</td><td>Medium</td></tr>
+                <tr><td>Speed of detecting failure</td><td class="best">Fastest</td><td>Slow</td><td>Inconsistent</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- ========== SLIDE 14 — Appendix D: The Five-Step Logic ========== -->
+<section class="slide" data-sec="Appendix D">
+    <div class="pad">
+        <div class="eyebrow reveal">Appendix D — The five-step logic</div>
+        <h2 class="headline reveal" style="font-size:52px;">The plan in <span class="em">five plain steps</span>.</h2>
+        <div class="row reveal" style="gap:56px;margin-top:48px;">
+            <ol class="list num paid" style="flex:1.3;font-size:26px;gap:22px;">
+                <li><strong>Start with the deadline:</strong> 45 days means slow bets get expensive.</li>
+                <li><strong>Use what already works:</strong> Meta has the audience and proven ads.</li>
+                <li><strong>Fix the real problem:</strong> more traffic won't fix a broken checkout.</li>
+                <li><strong>Run one small, complete test:</strong> data → ad → estimate → checkout → follow-up.</li>
+                <li><strong>Keep what you build:</strong> customers now, a reusable county template later.</li>
+            </ol>
+            <div class="col center" style="flex:1;justify-content:center;">
+                <div class="pull asset" style="font-size:34px;border-width:6px;">Ads get us moving fast. The data and customers are what we keep.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+</div>
+
+<!-- Presentation chrome -->
+<div class="pageflag" id="pageflag">01 / 15</div>
+<div class="edit-hotzone"></div>
+<button class="edit-toggle" id="editToggle" title="Edit mode (E)">✎</button>
+
+<script>
+/* ===========================================
+   SLIDE CONTROLLER — fixed 16:9 stage, scaled as a whole.
+   Nav: ← → · Space · PageUp/Down · wheel · swipe. F = fullscreen.
+   =========================================== */
+class SlidePresentation{
+    constructor(){
+        this.slides=[...document.querySelectorAll('.slide')];
+        this.stage=document.getElementById('deckStage');
+        this.current=0;
+        this.injectChrome();
+        this.scale();
+        window.addEventListener('resize',()=>this.scale());
+        this.bindNav();
+        this.show(0);
+    }
+    /* Editorial chrome: eyebrow (section) left, page count right — injected so markup stays clean */
+    injectChrome(){
+        this.slides.forEach((s,i)=>{
+            if(s.hasAttribute('data-nochrome'))return;
+            const c=document.createElement('div');c.className='chrome';
+            const sec=s.getAttribute('data-sec')||'';
+            c.innerHTML='<span>Abode Money · Growth Lead Case Study</span>'
+                +'<span><span class="sec">'+sec+'</span> &nbsp;·&nbsp; '
+                +String(i+1).padStart(2,'0')+' / '+String(this.slides.length).padStart(2,'0')+'</span>';
+            s.appendChild(c);
+        });
+    }
+    scale(){
+        const f=Math.min(window.innerWidth/1920,window.innerHeight/1080);
+        const x=(window.innerWidth-1920*f)/2, y=(window.innerHeight-1080*f)/2;
+        this.stage.style.transform=`translate(${x}px, ${y}px) scale(${f})`;
+    }
+    show(i){
+        this.current=Math.max(0,Math.min(i,this.slides.length-1));
+        this.slides.forEach((s,idx)=>{
+            const on=idx===this.current;
+            s.classList.toggle('active',on);
+            s.classList.toggle('visible',on);
+        });
+        document.getElementById('progress').style.transform='scaleX('+((this.current+1)/this.slides.length)+')';
+        document.getElementById('pageflag').textContent=String(this.current+1).padStart(2,'0')+' / '+String(this.slides.length).padStart(2,'0');
+    }
+    next(){this.show(this.current+1);} prev(){this.show(this.current-1);}
+    bindNav(){
+        document.addEventListener('keydown',e=>{
+            if(e.target.getAttribute('contenteditable'))return;
+            if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();this.next();}
+            else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();this.prev();}
+            else if(e.key==='Home'){this.show(0);} else if(e.key==='End'){this.show(this.slides.length-1);}
+            else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
+        });
+        let wheelLock=false;
+        window.addEventListener('wheel',e=>{
+            if(wheelLock||Math.abs(e.deltaY)<24)return;wheelLock=true;
+            e.deltaY>0?this.next():this.prev();
+            setTimeout(()=>wheelLock=false,650);
+        },{passive:true});
+        let x0=null;
+        window.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+        window.addEventListener('touchend',e=>{
+            if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;
+            if(Math.abs(dx)>60)dx<0?this.next():this.prev();x0=null;
+        },{passive:true});
+    }
+}
+const deck=new SlidePresentation();
+
+/* Keep fixed presentation chrome accurate when external tools activate slides directly. */
+const syncChromeToActiveSlide=()=>{
+    const activeIndex=deck.slides.findIndex(slide=>slide.classList.contains('active'));
+    if(activeIndex<0)return;
+    document.getElementById('progress').style.transform='scaleX('+((activeIndex+1)/deck.slides.length)+')';
+    document.getElementById('pageflag').textContent=String(activeIndex+1).padStart(2,'0')+' / '+String(deck.slides.length).padStart(2,'0');
+};
+const slideStateObserver=new MutationObserver(syncChromeToActiveSlide);
+deck.slides.forEach(slide=>slideStateObserver.observe(slide,{attributes:true,attributeFilter:['class']}));
+
+/* ===========================================
+   INLINE EDIT — hover top-left or press E. Ctrl+S saves a copy.
+   =========================================== */
+const editor={
+    isActive:false,
+    toggle(){
+        this.isActive=!this.isActive;
+        document.body.classList.toggle('editing',this.isActive);
+        const btn=document.getElementById('editToggle');
+        btn.classList.toggle('active',this.isActive);
+        document.querySelectorAll('.headline,.lead,.body,.card-t,.list li,.pull,.ft,.tbl td,.eyebrow,.sub')
+            .forEach(el=>el.setAttribute('contenteditable',this.isActive));
+    }
+};
+const hz=document.querySelector('.edit-hotzone'), et=document.getElementById('editToggle');
+let hide=null;
+hz.addEventListener('mouseenter',()=>{clearTimeout(hide);et.classList.add('show');});
+hz.addEventListener('mouseleave',()=>{hide=setTimeout(()=>{if(!editor.isActive)et.classList.remove('show');},400);});
+et.addEventListener('mouseenter',()=>clearTimeout(hide));
+et.addEventListener('mouseleave',()=>{hide=setTimeout(()=>{if(!editor.isActive)et.classList.remove('show');},400);});
+hz.addEventListener('click',()=>editor.toggle());
+et.addEventListener('click',()=>editor.toggle());
+document.addEventListener('keydown',e=>{
+    if((e.key==='e'||e.key==='E')&&!e.target.getAttribute('contenteditable'))editor.toggle();
+    if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();
+        const blob=new Blob([document.documentElement.outerHTML],{type:'text/html'});
+        const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+        a.download='Abode Money - Growth Lead Case Study Slide Deck.html';a.click();
+    }
+});
+</script>
+</body>
+</html>

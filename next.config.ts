@@ -27,6 +27,10 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       { source: "/work/knostra", destination: "/work/knostra.html" },
+      {
+        source: "/abode-growth-presentation",
+        destination: "/abode-growth-presentation.html",
+      },
     ];
   },
 };
