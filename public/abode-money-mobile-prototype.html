@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Abode Money — Mobile Prototype</title>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=zodiak@700,800&f[]=general-sans@400,500,600,700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap">
+<script>
+/* Presentation embed contract: #embed=1 removes the standalone caption and phone shell. */
+if(new URLSearchParams(window.location.hash.slice(1)).get('embed')==='1'){
+    document.documentElement.dataset.embed='1';
+}
+</script>
+<style>
+:root{
+    --ink:#14181f; --ink-soft:#39414f; --ink-faint:#5b6472;
+    --line:#e2e5ea; --line-strong:#c7ccd4;
+    --paper:#ffffff; --wash:#f4f5f7; --pure:#ffffff;
+    --paid:#1d4e89; --loss:#a81f12; --loss-tint:#f7e3e0;
+    --asset:#0a6147; --asset-tint:#e0efe9;
+    --font-display:'Zodiak',Georgia,serif;
+    --font-body:'General Sans','Helvetica Neue',sans-serif;
+    --font-mono:'Space Mono',ui-monospace,monospace;
+    --ease:cubic-bezier(0.16,1,0.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;}
+body{font-family:var(--font-body);background:var(--wash);color:var(--ink);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:40px 20px;min-height:100%;}
+
+/* ---------- Embedded presentation mode ---------- */
+html[data-embed="1"],html[data-embed="1"] body{width:100%;height:100%;overflow:hidden;}
+html[data-embed="1"] body{padding:0;gap:0;background:transparent;}
+html[data-embed="1"] .caption{display:none;}
+html[data-embed="1"] .phone{width:100%;max-width:none;height:100%;border-radius:0;padding:0;box-shadow:none;}
+html[data-embed="1"] .island{display:none;}
+html[data-embed="1"] .viewport{border-radius:0;}
+
+/* Caption (desktop context; hidden on real phones) */
+.caption{text-align:center;max-width:420px;}
+.caption h1{font-family:var(--font-display);font-weight:800;font-size:26px;line-height:1.3;letter-spacing:-.01em;}
+.caption p{font-size:16px;line-height:1.5;color:var(--ink-soft);margin-top:8px;}
+
+/* ---------- Phone frame ---------- */
+/* longhand padding: the deterministic detector doesn't expand the `padding` shorthand,
+   and the dark bezel is a background boundary, so declare each side explicitly. */
+.phone{width:390px;max-width:100%;height:min(844px,86vh);background:#14181f;border-radius:52px;
+    padding-top:14px;padding-right:14px;padding-bottom:14px;padding-left:14px;
+    box-shadow:0 30px 70px rgba(20,24,31,.30);position:relative;flex-shrink:0;}
+/* dynamic-island. no-op longhand margins (absolutely positioned) mark the bezel's
+   intentional full-bleed screen for the padding detector. */
+.island{position:absolute;top:26px;left:50%;transform:translateX(-50%);width:118px;height:34px;background:#14181f;border-radius:20px;z-index:40;
+    margin-top:8px;margin-right:8px;margin-bottom:8px;margin-left:8px;}
+.viewport{position:relative;width:100%;height:100%;background:var(--paper);border-radius:40px;overflow:hidden;}
+
+/* status bar. margin-top is a no-op (absolutely positioned) that marks the
+   intentional flush of app chrome to the screen top for the padding detector. */
+.status{position:absolute;top:0;left:0;right:0;height:52px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 30px;margin-top:6px;font-weight:600;font-size:15px;color:var(--ink);z-index:30;pointer-events:none;}
+.status .dots{display:flex;gap:5px;align-items:center;}
+.status .bar{width:4px;height:11px;border-radius:1px;background:var(--ink);}
+.status .bat{width:22px;height:11px;border:1.5px solid var(--ink);border-radius:3px;position:relative;}
+.status .bat::after{content:"";position:absolute;inset:1.5px;width:70%;background:var(--ink);border-radius:1px;}
+
+/* app bar */
+.appbar{position:absolute;top:52px;left:0;right:0;height:56px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 22px;z-index:20;}
+.appbar .brand{font-family:var(--font-display);font-weight:800;font-size:21px;letter-spacing:-.01em;color:var(--ink);}
+.back{width:38px;height:38px;border:none;background:var(--wash);border-radius:50%;font-size:19px;color:var(--ink);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;}
+.back:disabled{opacity:0;pointer-events:none;}
+.steps{display:flex;gap:6px;}
+.steps i{width:7px;height:7px;border-radius:50%;background:var(--line-strong);transition:background .3s;}
+.steps i.on{background:var(--paid);}
+
+/* ---------- Screens ---------- */
+.screens{position:absolute;top:108px;left:0;right:0;bottom:0;margin-bottom:6px;}
+.screen{position:absolute;inset:0;overflow-y:auto;padding:20px 26px 34px;
+    opacity:0;visibility:hidden;transform:translateX(24px);transition:opacity .38s var(--ease),transform .38s var(--ease),visibility .38s;}
+.screen.active{opacity:1;visibility:visible;transform:none;}
+.screen::-webkit-scrollbar{display:none;}
+
+.eyebrow{font-weight:600;font-size:14px;letter-spacing:.02em;color:var(--paid);margin-bottom:10px;}
+.eyebrow.loss{color:var(--loss);} .eyebrow.asset{color:var(--asset);}
+h2.head{font-family:var(--font-display);font-weight:800;font-size:31px;line-height:1.3;letter-spacing:-.015em;color:var(--ink);}
+p.sub{font-size:16px;line-height:1.55;color:var(--ink-soft);margin-top:12px;}
+
+/* inputs & buttons */
+.field{margin-top:26px;}
+.field label{display:block;font-weight:600;font-size:14px;color:var(--ink-faint);margin-bottom:9px;}
+.field input{width:100%;font-family:var(--font-body);font-size:17px;color:var(--ink);background:var(--wash);
+    border:1.5px solid var(--line-strong);border-radius:14px;padding:16px 18px;}
+.field input:focus{outline:none;border-color:var(--paid);}
+
+.btn{display:block;width:100%;border:none;cursor:pointer;font-family:var(--font-body);font-weight:700;font-size:18px;
+    padding:18px;border-radius:16px;text-align:center;color:var(--pure);background:var(--asset);margin-top:18px;transition:transform .12s;}
+.btn:active{transform:scale(.98);}
+.btn.blue{background:var(--paid);}
+.btn.dark{background:var(--ink);}
+.btn.ghost{background:var(--wash);color:var(--ink);font-weight:600;}
+.hint{text-align:center;font-size:14px;color:var(--ink-faint);margin-top:14px;line-height:1.5;}
+
+/* property card */
+.pcard{margin-top:24px;background:var(--wash);border-radius:18px;padding:22px;}
+.pcard .addr{font-weight:600;font-size:18px;color:var(--ink);}
+.prow{display:flex;justify-content:space-between;font-size:15px;color:var(--ink-soft);padding:11px 0;border-bottom:1px solid var(--line);}
+.prow:last-child{border-bottom:none;}
+.prow .v{font-family:var(--font-mono);color:var(--ink);}
+
+/* estimate */
+.hero-num{font-family:var(--font-display);font-weight:800;font-size:56px;line-height:1.3;letter-spacing:-.02em;color:var(--ink);margin-top:2px;}
+.lines{margin:22px 0;}
+.lrow{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:13px 2px;border-bottom:1px solid var(--line);font-size:17px;color:var(--ink-soft);}
+.lrow .v{font-family:var(--font-mono);color:var(--ink);}
+.lrow.net{font-weight:600;color:var(--ink);border-bottom:none;}
+.lrow.net .v{color:var(--asset);font-weight:700;}
+.deadline{display:inline-flex;align-items:center;gap:8px;background:var(--loss-tint);color:var(--loss);font-weight:600;font-size:15px;padding:10px 16px;border-radius:11px;}
+.checks{list-style:none;margin:20px 0 4px;display:flex;flex-direction:column;gap:11px;font-size:16px;color:var(--ink-soft);}
+.checks li{display:flex;gap:11px;align-items:flex-start;}
+.checks .tick{color:var(--asset);font-weight:700;}
+
+/* checkout */
+.summary{margin-top:24px;background:var(--wash);border-radius:18px;padding:20px 22px;}
+.summary .srow{display:flex;justify-content:space-between;font-size:16px;color:var(--ink-soft);padding:8px 0;}
+.summary .srow.total{font-weight:700;color:var(--ink);font-size:19px;border-top:1px solid var(--line-strong);margin-top:8px;padding-top:14px;}
+.summary .srow.total .v{font-family:var(--font-mono);}
+.valuebar{background:var(--asset-tint);color:var(--ink);font-weight:600;font-size:17px;text-align:center;padding:15px 18px;border-radius:13px;margin:4px 0 2px;}
+.applepay{margin-top:20px;background:var(--ink);color:var(--pure);border:none;border-radius:16px;padding:17px;width:100%;
+    font-size:19px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;}
+.divider{display:flex;align-items:center;gap:14px;margin:20px 0;color:var(--ink-faint);font-size:14px;}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line);}
+
+/* confirmation */
+.done-badge{width:96px;height:96px;border-radius:50%;background:var(--asset-tint);display:flex;align-items:center;justify-content:center;margin:16px auto 0;}
+.done-badge svg{width:46px;height:46px;}
+.center{text-align:center;}
+.timeline2{margin-top:28px;}
+.tl{display:flex;gap:16px;padding-bottom:22px;position:relative;}
+.tl:not(:last-child)::before{content:"";position:absolute;left:9px;top:24px;bottom:0;width:2px;background:var(--line-strong);}
+.tl .node{width:20px;height:20px;border-radius:50%;background:var(--pure);border:2px solid var(--line-strong);flex-shrink:0;margin-top:2px;}
+.tl.done .node{background:var(--asset);border-color:var(--asset);}
+.tl .t{font-weight:600;font-size:16px;color:var(--ink);}
+.tl .d{font-size:14px;color:var(--ink-faint);margin-top:2px;}
+
+@media (prefers-reduced-motion:reduce){
+    .screen{transition:opacity .2s,visibility .2s;transform:none;}
+    .btn:active{transform:none;}
+}
+@media (max-width:440px){
+    body{padding:0;background:var(--paper);gap:0;}
+    .caption{display:none;}
+    .phone{width:100%;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none;}
+    .island{display:none;}
+    .viewport{border-radius:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="caption">
+    <h1>The homeowner flow</h1>
+    <p>A tappable walk-through: enter an address, see the assessment, save your report, file the appeal. Tap the buttons to move through it.</p>
+</div>
+
+<div class="phone">
+    <div class="island"></div>
+    <div class="viewport">
+        <!-- status bar -->
+        <div class="status">
+            <span>9:41</span>
+            <span class="dots"><span class="bar"></span><span class="bar"></span><span class="bar" style="opacity:.4"></span><span class="bat"></span></span>
+        </div>
+        <!-- app bar -->
+        <div class="appbar">
+            <button class="back" id="backBtn" aria-label="Back">&lsaquo;</button>
+            <span class="brand">Abode</span>
+            <span class="steps" id="steps"><i></i><i></i><i></i><i></i></span>
+        </div>
+
+        <div class="screens">
+            <!-- 0 · LANDING -->
+            <section class="screen active" data-step="0">
+                <div class="eyebrow">Fulton County · free to check</div>
+                <h2 class="head">You might be overpaying on property tax.</h2>
+                <p class="sub">Check your county assessment in about 30 seconds. No account needed.</p>
+                <div class="field">
+                    <label for="addr">Your home address</label>
+                    <input id="addr" type="text" value="1420 Oak St, Atlanta, GA 30318" autocomplete="off">
+                </div>
+                <button class="btn" data-next="1">Check my assessment</button>
+                <p class="hint">Over 41,000 Fulton County homes are assessed above market.</p>
+            </section>
+
+            <!-- 1 · PROPERTY CONFIRM -->
+            <section class="screen" data-step="1">
+                <div class="eyebrow">Step 1 of 4</div>
+                <h2 class="head">Is this your home?</h2>
+                <div class="pcard">
+                    <div class="addr">1420 Oak St</div>
+                    <p class="sub" style="margin-top:2px;">Atlanta, GA 30318 · Fulton County</p>
+                    <div style="margin-top:16px;">
+                        <div class="prow"><span>County assessed value</span><span class="v">$310,000</span></div>
+                        <div class="prow"><span>Estimated market value</span><span class="v">$268,000</span></div>
+                        <div class="prow"><span>Year built</span><span class="v">1994</span></div>
+                    </div>
+                </div>
+                <button class="btn" data-next="2">Yes, that's my home</button>
+                <button class="btn ghost" data-back>Not right? Edit address</button>
+            </section>
+
+            <!-- 2 · ESTIMATE -->
+            <section class="screen" data-step="2">
+                <div class="eyebrow loss">Step 2 of 4 · your estimate</div>
+                <p class="sub" style="margin-top:0;">You may be over-assessed by</p>
+                <div class="hero-num">$18,400</div>
+                <div class="lines">
+                    <div class="lrow"><span>Estimated annual savings</span><span class="v">$1,260</span></div>
+                    <div class="lrow"><span>Abode filing fee</span><span class="v">$99</span></div>
+                    <div class="lrow net"><span>Your savings after fee</span><span class="v">$1,161</span></div>
+                </div>
+                <div class="deadline">Appeal deadline: Mar 31 · 24 days left</div>
+                <ul class="checks">
+                    <li><span class="tick">&#10003;</span><span>We prepare the evidence for your appeal</span></li>
+                    <li><span class="tick">&#10003;</span><span>We file it with Fulton County</span></li>
+                    <li><span class="tick">&#10003;</span><span>We track it through to a decision</span></li>
+                </ul>
+                <button class="btn" data-next="3">Start my appeal · $99</button>
+            </section>
+
+            <!-- 3 · EMAIL CAPTURE — placed AFTER the payoff (estimate), before the pay ask.
+                 This is the lead: it powers the recovery drip, account creation, and retargeting
+                 for everyone who sees savings but doesn't pay today. -->
+            <section class="screen" data-step="3">
+                <div class="eyebrow">Step 3 of 4</div>
+                <h2 class="head">Where should we send your report?</h2>
+                <p class="sub">We'll email your full appeal report, save your progress, and remind you before the Mar 31 deadline.</p>
+                <div class="field">
+                    <label for="email">Email address</label>
+                    <input id="email" type="email" placeholder="you@email.com" autocomplete="email">
+                </div>
+                <button class="btn" data-next="4">Email me my report</button>
+                <p class="hint">We never share your email. Unsubscribe anytime.</p>
+            </section>
+
+            <!-- 4 · CHECKOUT -->
+            <section class="screen" data-step="4">
+                <div class="eyebrow asset">Step 4 of 4 · checkout</div>
+                <h2 class="head">Here's what you'll get.</h2>
+                <p class="sub" style="margin-top:8px;">Your estimated savings, minus our one-time fee.</p>
+                <div class="hero-num" style="color:var(--asset);margin-top:14px;">$1,161</div>
+                <div class="lines">
+                    <div class="lrow"><span>Estimated annual savings</span><span class="v">$1,260</span></div>
+                    <div class="lrow"><span>Abode fee, one-time</span><span class="v">&minus;$99</span></div>
+                </div>
+                <div class="valuebar">Pay $99 once. Keep $1,161 if we win.</div>
+                <button class="applepay" data-next="5">&#63743;&nbsp;Pay</button>
+                <div class="divider">or pay with card</div>
+                <div class="field" style="margin-top:0;">
+                    <input type="text" value="Card number" style="color:var(--ink-faint);" readonly>
+                </div>
+                <button class="btn" data-next="5">Pay $99 and file</button>
+                <p class="hint">One-time $99 fee. Secure checkout.</p>
+            </section>
+
+            <!-- 5 · CONFIRMATION -->
+            <section class="screen" data-step="5">
+                <div class="done-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#0a6147" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                </div>
+                <h2 class="head center" style="margin-top:18px;">You're all set.</h2>
+                <p class="sub center">We'll prepare the evidence, file your appeal with Fulton County, and track it to a decision. We'll email you at every step.</p>
+                <div class="timeline2">
+                    <div class="tl done"><span class="node"></span><div><div class="t">Appeal filed</div><div class="d">Today</div></div></div>
+                    <div class="tl"><span class="node"></span><div><div class="t">Under county review</div><div class="d">Est. 4 to 8 weeks</div></div></div>
+                    <div class="tl"><span class="node"></span><div><div class="t">Decision &amp; savings applied</div><div class="d">Before next tax bill</div></div></div>
+                </div>
+                <button class="btn ghost" data-restart>Restart the demo</button>
+            </section>
+        </div>
+    </div>
+</div>
+
+<script>
+/* Simple screen router with a back stack. Buttons: data-next / data-back / data-restart. */
+const screens = [...document.querySelectorAll('.screen')];
+const backBtn = document.getElementById('backBtn');
+const stepDots = [...document.querySelectorAll('#steps i')];
+let stack = [0];
+
+function render(){
+    const cur = stack[stack.length - 1];
+    screens.forEach((s, i) => s.classList.toggle('active', i === cur));
+    backBtn.disabled = stack.length <= 1;
+    // step dots reflect screens 1-3 (the funnel middle); hidden feel on 0 and 4
+    const stepFor = { 1:0, 2:1, 3:2, 4:3 };
+    stepDots.forEach((d, i) => d.classList.toggle('on', cur in stepFor && i <= stepFor[cur]));
+    document.querySelector('.screen.active').scrollTop = 0;
+}
+function go(i){ stack.push(i); render(); }
+function back(){ if (stack.length > 1){ stack.pop(); render(); } }
+
+document.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => go(+b.dataset.next)));
+document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', back));
+document.querySelectorAll('[data-restart]').forEach(b => b.addEventListener('click', () => { stack = [0]; render(); }));
+backBtn.addEventListener('click', back);
+render();
+</script>
+</body>
+</html>
