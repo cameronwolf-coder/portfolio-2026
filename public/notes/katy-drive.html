@@ -6,18 +6,33 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Average commute by pay, Houston</title>
 <style>
-  :root { --ink:#161616; --muted:#5e5a52; --rule:#d8d2c8; --paper:#f6f3ed; }
+  :root { --ink:#161616; --muted:#5e5a52; --rule:#d8d2c8; --paper:#f6f3ed; --fill:#161616; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.4 Georgia, "Iowan Old Style", Palatino, serif; padding:28px 18px 64px; }
   main { max-width:36rem; margin:0 auto; }
   p.kicker { margin:0 0 8px; font:12px/1.3 ui-sans-serif, system-ui, sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
   h1 { font-size:32px; line-height:1.12; margin:0 0 10px; letter-spacing:-.02em; }
+  h2 { font-size:22px; line-height:1.2; margin:28px 0 8px; letter-spacing:-.02em; }
   .deck { margin:0 0 22px; }
   table { width:100%; border-collapse:collapse; }
   th, td { text-align:left; padding:11px 0; border-bottom:1px solid var(--rule); }
   th { font:12px/1.2 ui-sans-serif, system-ui, sans-serif; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:650; }
   td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; font-family:ui-sans-serif, system-ui, sans-serif; }
   td.n { font-size:20px; font-weight:650; }
+  tbody tr { cursor:pointer; }
+  tbody tr[aria-pressed="true"] td { background:#efeae2; }
+  .who { display:flex; gap:8px; margin:0 0 8px; }
+  .who button, tbody tr { font:14px/1 ui-sans-serif, system-ui, sans-serif; }
+  .who button { min-height:44px; padding:0 14px; border:1px solid var(--rule); background:transparent; color:var(--ink); border-radius:999px; }
+  .who button[aria-pressed="true"] { background:var(--fill); color:var(--paper); border-color:var(--fill); }
+  .sliders { margin:18px 0 8px; }
+  .sliders label { display:grid; grid-template-columns:1fr auto; gap:4px 12px; align-items:center; margin:0 0 14px; font:14px/1.3 ui-sans-serif, system-ui, sans-serif; }
+  .sliders label span.v { font-variant-numeric:tabular-nums; font-weight:650; }
+  input[type="range"] { grid-column:1 / -1; width:100%; height:44px; margin:0; accent-color:var(--fill); }
+  .out { display:grid; grid-template-columns:1fr auto; gap:10px 16px; margin:8px 0 0; padding-top:8px; border-top:1px solid var(--rule); }
+  .out div { display:contents; }
+  .out dt { margin:0; color:var(--muted); font:14px/1.3 ui-sans-serif, system-ui, sans-serif; }
+  .out dd { margin:0; text-align:right; font:20px/1.2 ui-sans-serif, system-ui, sans-serif; font-variant-numeric:tabular-nums; font-weight:650; }
   footer { margin-top:18px; color:var(--muted); font:13px/1.45 ui-sans-serif, system-ui, sans-serif; }
   footer a { color:var(--ink); }
 </style>
@@ -26,7 +41,11 @@
 <main>
   <p class="kicker">Houston metro · 2024</p>
   <h1>Average one-way commute, by pay.</h1>
-  <p class="deck">People who left home for work and earned wages. Higher pay, a few more minutes.</p>
+  <p class="deck">People who left home for work and earned wages. Higher pay, a few more minutes. Tap a row to set the minutes below.</p>
+  <div class="who" role="group" aria-label="Whose average">
+    <button type="button" id="who-all" aria-pressed="true">Everyone</button>
+    <button type="button" id="who-women" aria-pressed="false">Women</button>
+  </div>
   <table>
     <thead>
       <tr>
@@ -36,20 +55,130 @@
       </tr>
     </thead>
     <tbody>
-      <tr><td>Under $15,000</td><td class="n">27.1</td><td class="n">25.7</td></tr>
-      <tr><td>$15,000–$24,999</td><td class="n">28.0</td><td class="n">27.0</td></tr>
-      <tr><td>$25,000–$34,999</td><td class="n">28.8</td><td class="n">27.2</td></tr>
-      <tr><td>$35,000–$49,999</td><td class="n">31.9</td><td class="n">29.3</td></tr>
-      <tr><td>$50,000–$64,999</td><td class="n">31.9</td><td class="n">30.4</td></tr>
-      <tr><td>$65,000–$74,999</td><td class="n">32.1</td><td class="n">29.1</td></tr>
-      <tr><td>$75,000–$99,999</td><td class="n">33.3</td><td class="n">30.8</td></tr>
-      <tr><td>$100,000 or more</td><td class="n">34.5</td><td class="n">33.3</td></tr>
+      <tr tabindex="0" data-all="27.1" data-women="25.7"><td>Under $15,000</td><td class="n">27.1</td><td class="n">25.7</td></tr>
+      <tr tabindex="0" data-all="28.0" data-women="27.0"><td>$15,000–$24,999</td><td class="n">28.0</td><td class="n">27.0</td></tr>
+      <tr tabindex="0" data-all="28.8" data-women="27.2"><td>$25,000–$34,999</td><td class="n">28.8</td><td class="n">27.2</td></tr>
+      <tr tabindex="0" data-all="31.9" data-women="29.3"><td>$35,000–$49,999</td><td class="n">31.9</td><td class="n">29.3</td></tr>
+      <tr tabindex="0" data-all="31.9" data-women="30.4" aria-pressed="true"><td>$50,000–$64,999</td><td class="n">31.9</td><td class="n">30.4</td></tr>
+      <tr tabindex="0" data-all="32.1" data-women="29.1"><td>$65,000–$74,999</td><td class="n">32.1</td><td class="n">29.1</td></tr>
+      <tr tabindex="0" data-all="33.3" data-women="30.8"><td>$75,000–$99,999</td><td class="n">33.3</td><td class="n">30.8</td></tr>
+      <tr tabindex="0" data-all="34.5" data-women="33.3"><td>$100,000 or more</td><td class="n">34.5</td><td class="n">33.3</td></tr>
     </tbody>
   </table>
+
+  <h2>What a mile costs</h2>
+  <p class="deck">Drag a slider. The numbers under it change with it.</p>
+  <form class="sliders" id="calc">
+    <label>Yearly wages <span class="v" id="v-pay"></span>
+      <input id="pay" type="range" min="15000" max="150000" step="1000" value="55000">
+    </label>
+    <label>One-way minutes <span class="v" id="v-mins"></span>
+      <input id="mins" type="range" min="10" max="90" step="1" value="32">
+    </label>
+    <label>One-way miles <span class="v" id="v-miles"></span>
+      <input id="miles" type="range" min="0" max="80" step="1" value="0">
+    </label>
+    <label>Workdays a year <span class="v" id="v-days"></span>
+      <input id="days" type="range" min="100" max="260" step="1" value="240">
+    </label>
+    <label>Cash per mile <span class="v" id="v-cash"></span>
+      <input id="cash" type="range" min="0.10" max="0.80" step="0.005" value="0.235">
+    </label>
+  </form>
+  <dl class="out">
+    <div><dt>A minute of pay</dt><dd id="o-minute"></dd></div>
+    <div><dt>One way, time</dt><dd id="o-oneway"></dd></div>
+    <div><dt>A mile of that time</dt><dd id="o-miletime"></dd></div>
+    <div><dt>A mile, cash</dt><dd id="o-milecash"></dd></div>
+    <div><dt>A mile, time plus cash</dt><dd id="o-mileall"></dd></div>
+    <div><dt>A year, round trip</dt><dd id="o-year"></dd></div>
+  </dl>
+
   <footer>
-    <p>Minutes, one way. Census American Community Survey, 2024 public use file, Houston metro. Weighted average of reported travel time. Wages in 2024 dollars. Work-from-home is not in the average.</p>
-    <p><a href="https://www2.census.gov/programs-surveys/acs/data/pums/2024/1-Year/csv_ptx.zip">Source file</a></p>
+    <p>Minutes in the table are a weighted average of reported travel time. Census American Community Survey, 2024 public use file, Houston metro. Wages in 2024 dollars. Work-from-home is not in the average. The survey did not publish miles, so that slider starts at 0.</p>
+    <p>The cash slider starts at 23.5¢, the IRS medical mileage rate for July–December 2026. That is an operating-cost rate, not a commute bill. The business rate for the same months is 76¢. A year below uses 2,080 paid hours. Workdays start at 240.</p>
+    <p><a href="https://www2.census.gov/programs-surveys/acs/data/pums/2024/1-Year/csv_ptx.zip">Census source file</a> · <a href="https://www.irs.gov/tax-professionals/standard-mileage-rates">IRS mileage rates</a></p>
   </footer>
 </main>
+<script>
+(function () {
+  var who = "all";
+  var pay = document.getElementById("pay");
+  var mins = document.getElementById("mins");
+  var miles = document.getElementById("miles");
+  var days = document.getElementById("days");
+  var cash = document.getElementById("cash");
+  var rows = document.querySelectorAll("tbody tr");
+
+  function money(n, digits) {
+    return n.toLocaleString("en-US", {
+      style: "currency",
+      currency: "USD",
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits
+    });
+  }
+
+  function paint() {
+    var p = Number(pay.value);
+    var m = Number(mins.value);
+    var mi = Number(miles.value);
+    var d = Number(days.value);
+    var c = Number(cash.value);
+    var minute = p / 2080 / 60;
+    var oneway = m * minute;
+    var mileTime = mi > 0 ? (m / mi) * minute : null;
+    document.getElementById("v-pay").textContent = money(p, 0);
+    document.getElementById("v-mins").textContent = m + " min";
+    document.getElementById("v-miles").textContent = mi + (mi === 1 ? " mile" : " miles");
+    document.getElementById("v-days").textContent = String(d);
+    document.getElementById("v-cash").textContent = money(c, 3);
+    document.getElementById("o-minute").textContent = money(minute, 2);
+    document.getElementById("o-oneway").textContent = money(oneway, 2);
+    document.getElementById("o-miletime").textContent = mileTime == null ? "Set miles" : money(mileTime, 2);
+    document.getElementById("o-milecash").textContent = money(c, 3);
+    document.getElementById("o-mileall").textContent = mileTime == null ? money(c, 2) : money(mileTime + c, 2);
+    document.getElementById("o-year").textContent = money(2 * d * (oneway + mi * c), 0);
+  }
+
+  function mark(row) {
+    rows.forEach(function (r) { r.setAttribute("aria-pressed", r === row ? "true" : "false"); });
+  }
+
+  function fromRow(row) {
+    mins.value = String(Math.round(Number(row.getAttribute("data-" + who))));
+    mark(row);
+    paint();
+  }
+
+  ["input", "change"].forEach(function (ev) {
+    [pay, mins, miles, days, cash].forEach(function (el) { el.addEventListener(ev, paint); });
+  });
+
+  rows.forEach(function (row) {
+    row.addEventListener("click", function () { fromRow(row); });
+    row.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fromRow(row); }
+    });
+  });
+
+  document.getElementById("who-all").addEventListener("click", function () {
+    who = "all";
+    this.setAttribute("aria-pressed", "true");
+    document.getElementById("who-women").setAttribute("aria-pressed", "false");
+    var on = document.querySelector('tbody tr[aria-pressed="true"]');
+    if (on) fromRow(on);
+  });
+  document.getElementById("who-women").addEventListener("click", function () {
+    who = "women";
+    this.setAttribute("aria-pressed", "true");
+    document.getElementById("who-all").setAttribute("aria-pressed", "false");
+    var on = document.querySelector('tbody tr[aria-pressed="true"]');
+    if (on) fromRow(on);
+  });
+
+  paint();
+})();
+</script>
 </body>
 </html>
