@@ -2,294 +2,54 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Public-data brief: a modeled Katy to Texas Medical Center drive, Houston commute distributions, and published HR pay bands. Employer range not reported.">
-<title>Katy to the Medical Center: a public-data brief</title>
+<title>Average commute by pay, Houston</title>
 <style>
-  :root {
-    --paper: #f4f1ea;
-    --ink: #161616;
-    --muted: #5c584f;
-    --rule: #d7d1c6;
-    --wire: #9f1d1d;
-  }
+  :root { --ink:#161616; --muted:#5e5a52; --rule:#d8d2c8; --paper:#f6f3ed; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--paper); color: var(--ink); }
-  body {
-    font: 17px/1.45 Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
-    padding: 28px 20px 72px;
-  }
-  .sheet { max-width: 40rem; margin: 0 auto; }
-  .mast {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    align-items: baseline;
-    border-top: 3px solid var(--ink);
-    border-bottom: 1px solid var(--ink);
-    padding: 8px 0;
-    font: 12px/1.3 ui-sans-serif, system-ui, sans-serif;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-  }
-  .mast b { color: var(--wire); font-weight: 700; }
-  .dateline {
-    margin: 18px 0 8px;
-    font: 13px/1.4 ui-sans-serif, system-ui, sans-serif;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: .04em;
-  }
-  h1 {
-    font-size: 32px;
-    line-height: 1.12;
-    font-weight: 700;
-    letter-spacing: -.02em;
-    margin: 0 0 12px;
-  }
-  .deck { font-size: 18px; margin: 0 0 18px; }
-  .byline {
-    font: 13px/1.4 ui-sans-serif, system-ui, sans-serif;
-    color: var(--muted);
-    border-bottom: 1px solid var(--rule);
-    padding-bottom: 16px;
-    margin-bottom: 18px;
-  }
-  .glance {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    border-top: 1px solid var(--ink);
-    border-bottom: 1px solid var(--ink);
-    margin: 0 0 22px;
-  }
-  .glance div { padding: 12px 10px 12px 0; }
-  .glance div + div { border-left: 1px solid var(--rule); padding-left: 12px; }
-  .glance b {
-    display: block;
-    font: 600 22px/1.1 ui-sans-serif, system-ui, sans-serif;
-    letter-spacing: -.03em;
-  }
-  .glance span, .src {
-    display: block;
-    margin-top: 4px;
-    font: 11px/1.3 ui-sans-serif, system-ui, sans-serif;
-    color: var(--muted);
-  }
-  p { margin: 0 0 12px; }
-  h2 {
-    font: 700 12px/1.3 ui-sans-serif, system-ui, sans-serif;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    margin: 26px 0 8px;
-  }
-  button.more {
-    width: 100%;
-    text-align: left;
-    background: transparent;
-    color: var(--ink);
-    border: 0;
-    border-top: 1px solid var(--rule);
-    padding: 14px 0;
-    min-height: 48px;
-    font: 700 17px/1.3 Georgia, serif;
-    cursor: pointer;
-  }
-  button.more::after {
-    content: "Read";
-    float: right;
-    font: 12px/1.3 ui-sans-serif, system-ui, sans-serif;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--wire);
-    padding-top: 4px;
-  }
-  button.more[aria-expanded="true"]::after { content: "Close"; }
-  .panel { display: none; padding: 0 0 8px; }
-  button.more[aria-expanded="true"] + .panel { display: block; }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font: 14px/1.35 ui-sans-serif, system-ui, sans-serif;
-    margin: 8px 0 12px;
-  }
-  th, td { text-align: left; vertical-align: top; padding: 8px 8px 8px 0; border-bottom: 1px solid var(--rule); }
-  th { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 650; }
-  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .bars { display: grid; gap: 7px; margin: 12px 0; }
-  .bar {
-    display: grid;
-    grid-template-columns: 52px 1fr 36px;
-    gap: 8px;
-    align-items: center;
-    font: 12px/1 ui-sans-serif, system-ui, sans-serif;
-  }
-  .track { height: 8px; background: #e6e1d7; }
-  .fill { height: 100%; background: var(--ink); }
-  .fill.mark { background: var(--wire); }
-  label.field {
-    display: block;
-    font: 13px/1.3 ui-sans-serif, system-ui, sans-serif;
-    color: var(--muted);
-    margin: 8px 0;
-  }
-  label.field strong {
-    color: var(--ink);
-    font-size: 20px;
-    font-variant-numeric: tabular-nums;
-  }
-  input[type="range"] { width: 100%; accent-color: var(--ink); height: 28px; }
-  .formula {
-    font: 13px/1.45 ui-sans-serif, system-ui, sans-serif;
-    background: #fff;
-    border: 1px solid var(--rule);
-    padding: 10px 12px;
-    margin: 8px 0 12px;
-  }
-  footer {
-    margin-top: 28px;
-    border-top: 3px solid var(--ink);
-    padding-top: 12px;
-    font: 13px/1.4 ui-sans-serif, system-ui, sans-serif;
-    color: var(--muted);
-  }
-  footer a { color: var(--ink); }
-  footer li { margin: 6px 0; }
-  @media (max-width: 560px) {
-    h1 { font-size: 28px; }
-    .glance { grid-template-columns: 1fr; }
-    .glance div + div { border-left: 0; border-top: 1px solid var(--rule); padding: 12px 0; }
-  }
+  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.4 Georgia, "Iowan Old Style", Palatino, serif; padding:28px 18px 64px; }
+  main { max-width:36rem; margin:0 auto; }
+  p.kicker { margin:0 0 8px; font:12px/1.3 ui-sans-serif, system-ui, sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+  h1 { font-size:32px; line-height:1.12; margin:0 0 10px; letter-spacing:-.02em; }
+  .deck { margin:0 0 22px; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:11px 0; border-bottom:1px solid var(--rule); }
+  th { font:12px/1.2 ui-sans-serif, system-ui, sans-serif; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:650; }
+  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; font-family:ui-sans-serif, system-ui, sans-serif; }
+  td.n { font-size:20px; font-weight:650; }
+  footer { margin-top:18px; color:var(--muted); font:13px/1.45 ui-sans-serif, system-ui, sans-serif; }
+  footer a { color:var(--ink); }
 </style>
 </head>
 <body>
-  <article class="sheet">
-    <header class="mast">
-      <b>Public data brief</b>
-      <span>For reference</span>
-    </header>
-    <p class="dateline">Houston — Dec. 7, 2026</p>
-    <h1>Modeled Katy-to-Medical Center trip is about twice the mean commute reported for women in the metro.</h1>
-    <p class="deck">A free-flow route covers 30.8 miles. A metro congestion index, not a live count of the Katy Freeway, puts a peak estimate near 59 minutes. A posted pay range for the employer and title in Houston was not reported.</p>
-    <p class="byline">Compiled from Census, Texas A&amp;M, BLS, Salary.com, AAA, and an open driving route. Not an employer statement. Not a recommendation.</p>
-
-    <div class="glance" aria-label="Key figures">
-      <div><b>59 min</b><span>Modeled peak, one way</span><span class="src">TTI index 1.36 on a 43-min free-flow</span></div>
-      <div><b>27.6 min</b><span>Mean, commuting women</span><span class="src">Census ACS 2020–2024</span></div>
-      <div><b>Not reported</b><span>Employer pay range</span><span class="src">No public Houston figure in this review</span></div>
-    </div>
-
-    <p>An open routing service measured 30.8 miles and 42 to 45 minutes with no traffic from central Katy to Texas Children's Hospital West Tower. The Texas A&amp;M Transportation Institute published a 2024 travel-time index of 1.36 for Houston. Applied to a 43-minute free-flow trip, that index produces about 59 minutes. The index is a metro average. It is not a reading of Interstate 10.</p>
-    <p>The Census Bureau reports a mean one-way commute of 27.6 minutes for women in the Houston–Pasadena–The Woodlands metro who leave home for work. Men average 31.8 minutes. All workers who are not at home average 29.9.</p>
-
-    <h2>Continue reading</h2>
-
-    <button class="more" aria-expanded="false" aria-controls="m-route">How the 59 minutes was built</button>
-    <div class="panel" id="m-route">
-      <p>Free-flow, no traffic: 30.8 miles, 42 to 45 minutes. Source: OSRM driving route, checked Dec. 7, 2026.</p>
-      <p>Peak estimate: 43 minutes × 1.36 = 58.5 minutes, reported here as 59. Source of the index: Texas A&amp;M Transportation Institute, 2025 Urban Mobility Report, Houston 2024 conditions. The same report lists 77 hours of delay and a congestion cost of $1,819 per auto commuter. Those are metro averages, not this corridor.</p>
-      <p>At 240 weekdays, a 30.8-mile one-way trip is 14,784 commute miles a year. That day count is an assumption, stated here so the annual figure can be reproduced or replaced.</p>
-    </div>
-
-    <button class="more" aria-expanded="false" aria-controls="m-who">What Census reports for Houston commuters</button>
-    <div class="panel" id="m-who">
-      <p>Share of commuting women by one-way minutes, Houston metro, American Community Survey 2020–2024, table S0801.</p>
-      <div class="bars" aria-hidden="true">
-        <div class="bar"><span>&lt;10</span><div class="track"><div class="fill" style="width:55%"></div></div><span>9.0</span></div>
-        <div class="bar"><span>10–14</span><div class="track"><div class="fill" style="width:67%"></div></div><span>11.1</span></div>
-        <div class="bar"><span>15–19</span><div class="track"><div class="fill" style="width:88%"></div></div><span>14.5</span></div>
-        <div class="bar"><span>20–24</span><div class="track"><div class="fill" style="width:90%"></div></div><span>14.8</span></div>
-        <div class="bar"><span>25–29</span><div class="track"><div class="fill" style="width:44%"></div></div><span>7.3</span></div>
-        <div class="bar"><span>30–34</span><div class="track"><div class="fill" style="width:100%"></div></div><span>16.5</span></div>
-        <div class="bar"><span>35–44</span><div class="track"><div class="fill" style="width:51%"></div></div><span>8.4</span></div>
-        <div class="bar"><span>45–59</span><div class="track"><div class="fill" style="width:62%"></div></div><span>10.3</span></div>
-        <div class="bar"><span>60+</span><div class="track"><div class="fill mark" style="width:49%"></div></div><span>8.1</span></div>
-      </div>
-      <p>A trip of 45 minutes or longer is the reported experience of 18.4 percent of commuting women. A trip of 60 minutes or longer is 8.1 percent. Among commuting men, 12.3 percent are at 60 minutes or longer.</p>
-      <p>A free-flow trip of about 43 minutes falls in the 35–44 minute group, 8.4 percent of commuting women. The 59-minute peak estimate sits on the 60-minute line. Those two placements are this brief's, not a Census category for the route.</p>
-      <p>Also reported: 13.4 percent of Houston workers work from home. Among people who do leave home, 48.6 percent already travel 30 minutes or more. A table of commute minutes by age was not returned. Not reported.</p>
-    </div>
-
-    <button class="more" aria-expanded="false" aria-controls="m-pay">Published pay. Employer range not reported.</button>
-    <div class="panel" id="m-pay">
-      <p>No public Houston pay range for a Morrison Healthcare human resources generalist posting was available in this review. Not reported. The figures below are occupation and market statistics. They are not an offer.</p>
-      <table>
-        <thead>
-          <tr><th>Published figure</th><th class="num">Amount</th><th>Source</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>HR generalist, Houston, under 1 year</td><td class="num">$57,088</td><td>Salary.com, as of Dec. 1, 2026. A model.</td></tr>
-          <tr><td>HR generalist, Houston, average</td><td class="num">$71,460</td><td>Salary.com, same page</td></tr>
-          <tr><td>HR generalist, Houston, 90th percentile</td><td class="num">$85,228</td><td>Salary.com, same page</td></tr>
-          <tr><td>HR specialists, healthcare, median</td><td class="num">$64,130</td><td>BLS, May 2025</td></tr>
-          <tr><td>HR specialists, all industries, median</td><td class="num">$75,940</td><td>BLS, May 2025</td></tr>
-          <tr><td>HR specialists, Houston metro, median</td><td class="num">$63,274</td><td>BLS OEWS, May 2023. Older. $30.42 × 2,080.</td></tr>
-          <tr><td>Full-time women, this metro, median earnings</td><td class="num">$54,372</td><td>Census narrative profile, all jobs</td></tr>
-          <tr><td>Full-time men, this metro, median earnings</td><td class="num">$66,922</td><td>Census narrative profile, all jobs</td></tr>
-        </tbody>
-      </table>
-      <p>Morrison Healthcare is a Compass Group healthcare food-service contractor. A worksite on the Texas Children's campus is not the same employer as Texas Children's own human resources staff. The healthcare median sits $11,810 under the all-industry median in the BLS figures above.</p>
-      <p>Salary.com also publishes experience steps on the same Houston page: $70,930 at 1–2 years and $86,982 at 2–4 years, beside the $57,088 figure for under one year. Those are model steps, not a posted range.</p>
-    </div>
-
-    <button class="more" aria-expanded="true" aria-controls="m-calc">Reproduce the time-cost estimate</button>
-    <div class="panel" id="m-calc">
-      <p class="formula">Hours = one-way minutes × 2 ÷ 60 × 240 days.<br>Imputed time cost = hours × gross pay ÷ 2,080.<br>Extra versus the women's mean uses 27.6 minutes in the same formula.<br>Cash miles = 14,784 × ($0.13 fuel + $0.1104 maintenance).</p>
-      <p>The cash-mile rates are AAA national averages for 2025, not a Houston quote and not full car ownership. AAA's full-ownership figure is not used here, because it would count a car twice if one is already required. At those two rates, 14,784 miles is $3,554. Houston regular gasoline was $3.035 on Nov. 30, 2026. At an assumed 25 miles per gallon, fuel alone is about $1,795. The 25 mpg figure is an assumption.</p>
-      <label class="field" for="salary">Substitute a gross salary. The control starts at the Salary.com entry figure, $57,088. That is not a reported offer. <strong id="salaryLabel">$57,088</strong></label>
-      <input id="salary" type="range" min="45000" max="95000" step="500" value="57088" aria-valuemin="45000" aria-valuemax="95000" aria-valuenow="57088">
-      <table>
-        <tbody>
-          <tr><td>Hours in the car, 59-minute peak estimate</td><td class="num" id="hours">472</td></tr>
-          <tr><td>Imputed time cost at the substituted salary</td><td class="num" id="timeCost">$12,990</td></tr>
-          <tr><td>Difference versus a 27.6-minute mean</td><td class="num" id="extraCost">$6,900</td></tr>
-          <tr><td>Fuel and maintenance, AAA rates</td><td class="num">$3,554</td></tr>
-        </tbody>
-      </table>
-      <p>Moving the control changes only the salary in the formula. It does not change the Census means, the route, or the index.</p>
-    </div>
-
-    <footer>
-      <p>Boilerplate. This brief compiles public statistics and one modeled route. It does not report an individual's wages, schedule, age, or hiring outcome. Each figure may be cited only with the source named for it. A figure marked "not reported" was not found in the sources reviewed on Dec. 7, 2026.</p>
-      <ul>
-        <li><a href="https://data.census.gov/table/ACSST5Y2024.S0801?g=310XX00US26420">Census ACS S0801, Houston metro, 2020–2024</a></li>
-        <li><a href="https://www.census.gov/acs/www/data/data-tables-and-tools/narrative-profiles/2024/report.php?geotype=msa&msa=26420">Census narrative profile, Houston metro</a></li>
-        <li><a href="https://static.tti.tamu.edu/tti.tamu.edu/documents/mobility-report-2025.pdf">Texas A&amp;M Transportation Institute, 2025 Urban Mobility Report</a></li>
-        <li><a href="https://www.bls.gov/ooh/business-and-financial/human-resources-specialists.htm">BLS Occupational Outlook Handbook, human resources specialists</a></li>
-        <li><a href="https://www.bls.gov/oes/2023/may/oes_26420.htm">BLS OEWS, Houston, May 2023</a></li>
-        <li><a href="https://www.salary.com/research/salary/listing/hr-generalist-salary/houston-tx">Salary.com, HR generalist, Houston</a></li>
-        <li><a href="https://newsroom.aaa.com/wp-content/uploads/2025/09/UPDATE-AAA-Fact-Sheet-Your-Driving-Cost-9.2025-1.pdf">AAA Your Driving Costs, 2025</a></li>
-      </ul>
-    </footer>
-  </article>
-<script>
-  const salary = document.getElementById("salary");
-  const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
-  const hoursEl = document.getElementById("hours");
-  const timeEl = document.getElementById("timeCost");
-  const extraEl = document.getElementById("extraCost");
-  const label = document.getElementById("salaryLabel");
-
-  function paint() {
-    const pay = Number(salary.value);
-    const hours = 59 * 2 / 60 * 240;
-    const time = hours * pay / 2080;
-    const extra = Math.max(0, (59 - 27.6) * 2 / 60 * 240) * pay / 2080;
-    label.textContent = money.format(pay);
-    hoursEl.textContent = String(Math.round(hours));
-    timeEl.textContent = money.format(time);
-    extraEl.textContent = money.format(extra);
-    salary.setAttribute("aria-valuenow", String(pay));
-  }
-  salary.addEventListener("input", paint);
-  paint();
-
-  document.querySelectorAll("button.more").forEach((button) => {
-    button.addEventListener("click", () => {
-      const open = button.getAttribute("aria-expanded") === "true";
-      button.setAttribute("aria-expanded", open ? "false" : "true");
-    });
-  });
-</script>
+<main>
+  <p class="kicker">Houston metro · 2024</p>
+  <h1>Average one-way commute, by pay.</h1>
+  <p class="deck">People who left home for work and earned wages. Higher pay, a few more minutes.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Wages</th>
+        <th class="n">Everyone</th>
+        <th class="n">Women</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Under $15,000</td><td class="n">27.1</td><td class="n">25.7</td></tr>
+      <tr><td>$15,000–$24,999</td><td class="n">28.0</td><td class="n">27.0</td></tr>
+      <tr><td>$25,000–$34,999</td><td class="n">28.8</td><td class="n">27.2</td></tr>
+      <tr><td>$35,000–$49,999</td><td class="n">31.9</td><td class="n">29.3</td></tr>
+      <tr><td>$50,000–$64,999</td><td class="n">31.9</td><td class="n">30.4</td></tr>
+      <tr><td>$65,000–$74,999</td><td class="n">32.1</td><td class="n">29.1</td></tr>
+      <tr><td>$75,000–$99,999</td><td class="n">33.3</td><td class="n">30.8</td></tr>
+      <tr><td>$100,000 or more</td><td class="n">34.5</td><td class="n">33.3</td></tr>
+    </tbody>
+  </table>
+  <footer>
+    <p>Minutes, one way. Census American Community Survey, 2024 public use file, Houston metro. Weighted average of reported travel time. Wages in 2024 dollars. Work-from-home is not in the average.</p>
+    <p><a href="https://www2.census.gov/programs-surveys/acs/data/pums/2024/1-Year/csv_ptx.zip">Source file</a></p>
+  </footer>
+</main>
 </body>
 </html>
