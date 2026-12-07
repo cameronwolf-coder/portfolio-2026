@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A short note on the Katy to Medical Center drive versus entry HR pay.">
+<title>Katy to the Medical Center</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --ink: #1c1915;
+    --muted: #5e574e;
+    --line: #e4ddd2;
+    --card: #fffdf9;
+    --bad: #9a3412;
+    --bad-bg: #f8ebe4;
+    --mid: #8a5a12;
+    --mid-bg: #f8f0dc;
+    --good: #1f6b45;
+    --good-bg: #e5f3eb;
+    --accent: #0f6e6e;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body {
+    font: 18px/1.35 ui-sans-serif, system-ui, sans-serif;
+    padding: 28px 20px 64px;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+  p { margin: 0; }
+  .kicker {
+    font-size: 13px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: 34px;
+    line-height: 1.05;
+    letter-spacing: -.03em;
+    margin: 0 0 10px;
+    font-weight: 650;
+  }
+  .sub { color: var(--muted); font-size: 17px; margin-bottom: 22px; }
+  .verdict {
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    font-weight: 650;
+  }
+  .verdict.bad { background: var(--bad-bg); color: var(--bad); }
+  .verdict.mid { background: var(--mid-bg); color: var(--mid); }
+  .verdict.good { background: var(--good-bg); color: var(--good); }
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 10px;
+    min-height: 78px;
+  }
+  .stat b { display: block; font-size: 22px; letter-spacing: -.03em; }
+  .stat span { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+  label.pay {
+    display: block;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  label.pay strong { color: var(--ink); font-size: 22px; letter-spacing: -.03em; }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    margin: 0 0 18px;
+    height: 28px;
+  }
+  .costs { display: grid; gap: 8px; margin-bottom: 26px; }
+  .cost {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 15px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .cost span { color: var(--muted); }
+  h2 {
+    font-size: 13px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 650;
+    margin: 0 0 10px;
+  }
+  button.take {
+    width: 100%;
+    text-align: left;
+    background: var(--card);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    font: inherit;
+    font-weight: 650;
+    margin-bottom: 8px;
+    min-height: 56px;
+    cursor: pointer;
+  }
+  button.take[aria-expanded="true"] {
+    border-color: var(--accent);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    margin-bottom: 0;
+  }
+  .panel {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--accent);
+    border-top: 0;
+    border-radius: 0 0 14px 14px;
+    padding: 0 16px 16px;
+    margin-bottom: 8px;
+    color: var(--ink);
+    font-weight: 450;
+    font-size: 16px;
+  }
+  button.take[aria-expanded="true"] + .panel { display: block; }
+  .panel p + p { margin-top: 10px; }
+  .bars { display: grid; gap: 8px; margin-top: 12px; }
+  .bar { display: grid; grid-template-columns: 72px 1fr 36px; gap: 8px; align-items: center; font-size: 13px; }
+  .track { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .fill { height: 100%; background: var(--accent); border-radius: 99px; }
+  .fill.you { background: var(--bad); }
+  footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
+  footer a { color: var(--accent); }
+  footer ul { padding-left: 18px; margin: 8px 0 0; }
+  footer li { margin: 6px 0; }
+</style>
+</head>
+<body>
+  <p class="kicker">Katy to Texas Children's</p>
+  <h1 id="headline">Not worth it at entry pay.</h1>
+  <p class="sub">A typical Houston woman drives 28 minutes. This drive is about 59 in normal traffic.</p>
+  <p class="verdict bad" id="verdict">Entry pay does not buy this freeway.</p>
+
+  <div class="stats">
+    <div class="stat"><b>31 mi</b><span>one way</span></div>
+    <div class="stat"><b>59 min</b><span>peak estimate</span></div>
+    <div class="stat"><b>28 min</b><span>women here</span></div>
+  </div>
+
+  <label class="pay" for="salary">If the offer is <strong id="salaryLabel">$57,000</strong></label>
+  <input id="salary" type="range" min="45000" max="95000" step="1000" value="57000" aria-valuemin="45000" aria-valuemax="95000">
+
+  <div class="costs">
+    <div class="cost"><span>Time, at that pay</span><b id="timeCost">$13,000</b></div>
+    <div class="cost"><span>Extra vs a 28-min drive</span><b id="extraCost">$6,900</b></div>
+    <div class="cost"><span>Gas and wear</span><b>$3,550</b></div>
+  </div>
+
+  <h2>Tap a takeaway</h2>
+
+  <button class="take" aria-expanded="false" aria-controls="p-drive">The drive</button>
+  <div class="panel" id="p-drive">
+    <p>Central Katy to Texas Children's West Tower is 30.8 miles. With no traffic that is 42 to 45 minutes.</p>
+    <p>Houston's 2024 traffic index is 1.36, so a normal peak day is about 59 minutes. That index is the whole metro, not I-10. The Katy Freeway is often worse.</p>
+    <p>Five days a week, 48 weeks, is about 14,800 commute miles a year. That is a full year of driving, on top of everything else.</p>
+  </div>
+
+  <button class="take" aria-expanded="false" aria-controls="p-women">Other women in Houston</button>
+  <div class="panel" id="p-women">
+    <p>Women who leave home for work average 27.6 minutes. Men average 31.8. The metro average is 29.9.</p>
+    <p>A trip of 45 minutes or more is what 18% of commuting women do. A trip of 60 or more is 8%. This modeled peak sits on that line.</p>
+    <div class="bars" aria-hidden="true">
+      <div class="bar"><span>Women</span><div class="track"><div class="fill" style="width:47%"></div></div><span>28</span></div>
+      <div class="bar"><span>Men</span><div class="track"><div class="fill" style="width:54%"></div></div><span>32</span></div>
+      <div class="bar"><span>This drive</span><div class="track"><div class="fill you" style="width:100%"></div></div><span>59</span></div>
+    </div>
+  </div>
+
+  <button class="take" aria-expanded="false" aria-controls="p-pay">Where the pay likely sits</button>
+  <div class="panel" id="p-pay">
+    <p>Morrison's own Houston posting did not show a public range, and the Pittsburgh posting for this title was already filled. So this is the public band, not an offer letter.</p>
+    <p>Entry HR generalist in Houston, under a year: about $57,000. Healthcare HR specialist median: $64,130. Houston generalist middle: about $71,000. Local top: about $85,000.</p>
+    <p>Full-time women in this metro earn a median $54,372, all jobs. An entry offer near $57,000 is ordinary women's pay, not a premium for the Medical Center.</p>
+    <p>Morrison is the foodservice contractor on the campus, not Texas Children's own HR. Healthcare HR pays about $12,000 under HR as a whole.</p>
+  </div>
+
+  <button class="take" aria-expanded="false" aria-controls="p-worth">What would change the answer</button>
+  <div class="panel" id="p-worth">
+    <p>Under about $64,000, the drive is the expensive part. The pay is ordinary and the freeway is not.</p>
+    <p>Around $71,000 the title pays normally. The drive is still long. It wins only if a closer job pays several thousand less.</p>
+    <p>Near $85,000 the pay can carry the drive. That is the top of the local range, not the entry band.</p>
+    <p>Move the slider. The first line updates with the pay.</p>
+  </div>
+
+  <footer>
+    <p>Counted Dec 7, 2026. Peak time uses the metro traffic index, not a live I-10 reading. 240 workdays. Time is valued at gross hourly pay. Gas and wear use national per-mile costs, not a full car payment.</p>
+    <ul>
+      <li><a href="https://data.census.gov/table/ACSST5Y2024.S0801?g=310XX00US26420">Census commute times, Houston metro</a></li>
+      <li><a href="https://www.census.gov/acs/www/data/data-tables-and-tools/narrative-profiles/2024/report.php?geotype=msa&msa=26420">Census earnings and work-from-home</a></li>
+      <li><a href="https://static.tti.tamu.edu/tti.tamu.edu/documents/mobility-report-2025.pdf">Texas A&amp;M congestion index</a></li>
+      <li><a href="https://www.bls.gov/ooh/business-and-financial/human-resources-specialists.htm">BLS healthcare HR pay</a></li>
+      <li><a href="https://www.salary.com/research/salary/listing/hr-generalist-salary/houston-tx">Salary.com Houston HR generalist</a></li>
+    </ul>
+  </footer>
+
+<script>
+  const salary = document.getElementById("salary");
+  const headline = document.getElementById("headline");
+  const verdict = document.getElementById("verdict");
+  const salaryLabel = document.getElementById("salaryLabel");
+  const timeCost = document.getElementById("timeCost");
+  const extraCost = document.getElementById("extraCost");
+  const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+
+  function paint() {
+    const pay = Number(salary.value);
+    const minutes = 59;
+    const hours = minutes * 2 / 60 * 240;
+    const time = hours * pay / 2080;
+    const extra = Math.max(0, (minutes - 27.6) * 2 / 60 * 240) * pay / 2080;
+    salaryLabel.textContent = money.format(pay);
+    timeCost.textContent = money.format(time);
+    extraCost.textContent = money.format(extra);
+    salary.setAttribute("aria-valuenow", String(pay));
+    verdict.className = "verdict";
+    if (pay < 64000) {
+      headline.textContent = "Not worth it at this pay.";
+      verdict.textContent = "Entry pay does not buy this freeway.";
+      verdict.classList.add("bad");
+    } else if (pay < 78000) {
+      headline.textContent = "Normal pay. Still a long drive.";
+      verdict.textContent = "The title pays fine. The freeway does not.";
+      verdict.classList.add("mid");
+    } else {
+      headline.textContent = "This pay can carry the drive.";
+      verdict.textContent = "Near the top of the local range, the money covers the time.";
+      verdict.classList.add("good");
+    }
+  }
+
+  salary.addEventListener("input", paint);
+  paint();
+
+  document.querySelectorAll("button.take").forEach((button) => {
+    button.addEventListener("click", () => {
+      const open = button.getAttribute("aria-expanded") === "true";
+      document.querySelectorAll("button.take").forEach((other) => other.setAttribute("aria-expanded", "false"));
+      button.setAttribute("aria-expanded", open ? "false" : "true");
+    });
+  });
+</script>
+</body>
+</html>
