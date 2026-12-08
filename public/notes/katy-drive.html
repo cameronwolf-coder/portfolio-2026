@@ -2,211 +2,386 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f3efe6">
 <title>Rose Hollow to Texas Children's</title>
 <style>
-  :root { --ink:#161616; --muted:#5e5a52; --rule:#d8d2c8; --paper:#f6f3ed; --fill:#161616; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.4 Georgia, "Iowan Old Style", Palatino, serif; padding:18px 16px 56px; }
-  main { max-width:36rem; margin:0 auto; }
-  p.kicker { margin:0 0 8px; font:12px/1.3 ui-sans-serif, system-ui, sans-serif; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
-  h1 { font:650 52px/0.95 ui-sans-serif, system-ui, sans-serif; letter-spacing:-.04em; margin:0; font-variant-numeric:tabular-nums; }
-  h1 span { display:block; font:22px/1.2 Georgia, serif; letter-spacing:0; font-weight:400; margin-top:6px; }
-  .deck { margin:12px 0 0; }
-  .cmp { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:18px 0 0; }
-  .cmp article { border:1px solid var(--rule); border-radius:12px; padding:12px; }
-  .cmp h2 { margin:0 0 4px; font:12px/1.2 ui-sans-serif, system-ui, sans-serif; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:650; }
-  .cmp p { margin:0; font:22px/1.15 ui-sans-serif, system-ui, sans-serif; font-variant-numeric:tabular-nums; font-weight:650; }
-  .cmp small { display:block; margin-top:4px; color:var(--muted); font:13px/1.35 ui-sans-serif, system-ui, sans-serif; font-weight:400; }
-  .sliders { margin:20px 0 8px; }
-  .row { display:flex; gap:8px; margin:0 0 8px; }
-  .row button { min-height:44px; padding:0 12px; border:1px solid var(--rule); background:transparent; color:var(--ink); border-radius:999px; font:14px/1 ui-sans-serif, system-ui, sans-serif; }
-  .row button[aria-pressed="true"] { background:var(--fill); color:var(--paper); border-color:var(--fill); }
-  .sliders label { display:grid; grid-template-columns:1fr auto; gap:2px 12px; align-items:center; margin:0 0 12px; font:14px/1.3 ui-sans-serif, system-ui, sans-serif; }
-  .sliders label span.v { font-variant-numeric:tabular-nums; font-weight:650; }
-  input[type="range"] { grid-column:1 / -1; width:100%; height:44px; margin:0; accent-color:var(--fill); }
-  .out { display:grid; grid-template-columns:1fr auto; gap:8px 16px; margin:8px 0 0; padding-top:8px; border-top:1px solid var(--rule); }
-  .out div { display:contents; }
-  .out dt { margin:0; color:var(--muted); font:14px/1.3 ui-sans-serif, system-ui, sans-serif; }
-  .out dd { margin:0; text-align:right; font:20px/1.2 ui-sans-serif, system-ui, sans-serif; font-variant-numeric:tabular-nums; font-weight:650; }
-  details { margin-top:22px; }
-  summary { cursor:pointer; font:14px/1.3 ui-sans-serif, system-ui, sans-serif; min-height:44px; display:flex; align-items:center; }
-  table { width:100%; border-collapse:collapse; margin-top:8px; }
-  th, td { text-align:left; padding:8px 0; border-bottom:1px solid var(--rule); font-size:15px; }
-  th { font:12px/1.2 ui-sans-serif, system-ui, sans-serif; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
-  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; font-family:ui-sans-serif, system-ui, sans-serif; }
-  footer { margin-top:14px; color:var(--muted); font:13px/1.45 ui-sans-serif, system-ui, sans-serif; }
-  footer a { color:var(--ink); }
+  :root {
+    --paper:#f3efe6; --card:#fbf9f4; --ink:#17150f; --muted:#6b655a; --faint:#a39c8f; --rule:#e2dbcd;
+    --drive:#d4461f; --drive-soft:#f6d9cc; --bus:#16746b; --bus-soft:#cfe6e1; --work:#2b2820;
+    --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --serif: "Iowan Old Style", "Source Serif Pro", Georgia, Palatino, serif;
+    --r:16px;
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.5 var(--serif); -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:1120px; margin:0 auto; padding:20px 18px 64px; }
+  .grid { display:grid; gap:28px; }
+  @media (min-width:960px) {
+    .wrap { padding:40px 32px 80px; }
+    .grid { grid-template-columns:minmax(0,1fr) 360px; gap:48px; align-items:start; }
+    .panel { position:sticky; top:24px; }
+  }
+  .num { font-family:var(--sans); font-variant-numeric:tabular-nums; }
+  .eyebrow { font:600 11.5px/1.3 var(--sans); letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin:0; }
+
+  /* Hero */
+  .masthead { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:22px; }
+  .masthead .dot { width:6px; height:6px; border-radius:50%; background:var(--drive); }
+  .route-pill { display:inline-flex; align-items:center; gap:8px; font:500 13px/1 var(--sans); color:var(--muted); }
+  .route-pill b { color:var(--ink); font-weight:600; }
+  .route-pill svg { flex:none; }
+  .hero h1 { margin:0; font:700 clamp(88px,22vw,168px)/.86 var(--sans); letter-spacing:-.055em; font-variant-numeric:tabular-nums; }
+  .hero h1 .unit { color:var(--drive); }
+  .hero .sub { margin:10px 0 0; font:400 clamp(24px,4.6vw,34px)/1.15 var(--serif); letter-spacing:-.01em; }
+  .hero .deck { margin:16px 0 0; max-width:34em; color:#3a362e; }
+  .hero .deck strong { font-weight:600; color:var(--ink); }
+
+  .year { margin:26px 0 0; }
+  .weeks { display:grid; grid-template-columns:repeat(26,1fr); gap:4px; max-width:620px; }
+  .weeks i { aspect-ratio:1; border-radius:3px; background:var(--rule); position:relative; overflow:hidden; }
+  .weeks i b { position:absolute; inset:0; background:var(--drive); transform-origin:left; }
+  .legend { display:flex; justify-content:space-between; gap:12px; max-width:620px; margin-top:8px; font:13px/1.35 var(--sans); color:var(--muted); }
+  .legend strong { color:var(--ink); font-weight:600; }
+
+  /* Sections */
+  section.block { margin-top:44px; padding-top:22px; border-top:1px solid var(--rule); }
+  section.block h2 { margin:6px 0 4px; font:600 clamp(22px,3.6vw,28px)/1.2 var(--serif); letter-spacing:-.01em; }
+  section.block .lede { margin:0 0 18px; color:var(--muted); font:15px/1.5 var(--sans); max-width:40em; }
+
+  /* Day timeline */
+  .day { background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:18px 16px 14px; }
+  .track { position:relative; height:44px; border-radius:10px; background:repeating-linear-gradient(90deg, transparent 0 calc(100%/15 - 1px), var(--rule) calc(100%/15 - 1px) calc(100%/15)); background-color:#efeadf; overflow:hidden; }
+  .seg { position:absolute; top:0; bottom:0; display:flex; align-items:center; justify-content:center; font:600 12px/1 var(--sans); color:#fff; white-space:nowrap; overflow:hidden; transition:left .2s, width .2s; }
+  .seg.drive { background:var(--drive); }
+  .seg.work { background:var(--work); color:#e9e4d8; }
+  .ticks { position:relative; height:18px; margin-top:6px; font:11px/1 var(--sans); color:var(--faint); }
+  .ticks span { position:absolute; transform:translateX(-50%); }
+  .times { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:14px; }
+  .times div { font:13px/1.35 var(--sans); color:var(--muted); }
+  .times strong { display:block; font:600 18px/1.2 var(--sans); color:var(--ink); font-variant-numeric:tabular-nums; }
+  .note { margin:14px 0 0; padding:12px 14px; border-radius:12px; background:#efeadf; font:13.5px/1.5 var(--sans); color:#4a453b; }
+  .note b { color:var(--ink); }
+
+  /* Cost */
+  .costs { display:grid; gap:12px; }
+  .cost { background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:16px; }
+  .cost header { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+  .cost h3 { margin:0; font:600 12px/1.2 var(--sans); letter-spacing:.1em; text-transform:uppercase; }
+  .cost.drive h3 { color:var(--drive); } .cost.bus h3 { color:var(--bus); }
+  .cost .big { font:700 32px/1 var(--sans); letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .cost .big small { font-size:14px; font-weight:500; color:var(--muted); letter-spacing:0; }
+  .bar { height:10px; border-radius:99px; background:#ebe5d8; margin:12px 0 10px; overflow:hidden; }
+  .bar b { display:block; height:100%; border-radius:99px; transition:width .25s; }
+  .drive .bar b { background:var(--drive); } .bus .bar b { background:var(--bus); }
+  .cost p { margin:0; font:13.5px/1.45 var(--sans); color:var(--muted); }
+  .gap { display:flex; align-items:center; gap:10px; font:14px/1.4 var(--sans); color:var(--muted); padding:4px 2px 0; }
+  .gap strong { color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums; }
+
+  /* Census chart */
+  .seg-ctl { display:inline-flex; padding:3px; border-radius:99px; background:#e8e2d5; margin-bottom:14px; }
+  .seg-ctl button { appearance:none; border:0; background:transparent; font:600 13px/1 var(--sans); color:var(--muted); padding:9px 14px; border-radius:99px; cursor:pointer; min-height:36px; }
+  .seg-ctl button[aria-pressed="true"] { background:var(--card); color:var(--ink); box-shadow:0 1px 2px rgba(0,0,0,.08); }
+  .chart { background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:16px; }
+  .crow { display:grid; grid-template-columns:118px 1fr 44px; align-items:center; gap:10px; padding:5px 0; font:13px/1.2 var(--sans); }
+  .crow .lbl { color:var(--muted); }
+  .crow .val { text-align:right; font-weight:600; font-variant-numeric:tabular-nums; }
+  .crow .b { height:14px; border-radius:4px; background:#cfc7b6; transition:width .25s; }
+  .crow.mine .lbl, .crow.mine .val { color:var(--ink); font-weight:700; }
+  .crow.mine .b { background:var(--ink); }
+  .crow.this { margin-top:8px; padding-top:12px; border-top:1px dashed var(--rule); }
+  .crow.this .lbl, .crow.this .val { color:var(--drive); font-weight:700; }
+  .crow.this .b { background:var(--drive); }
+  .chart .foot { margin:10px 0 0; font:12.5px/1.45 var(--sans); color:var(--faint); }
+
+  /* Panel / calculator */
+  .panel { background:var(--ink); color:#efe9dc; border-radius:22px; padding:20px 18px 18px; }
+  .panel .eyebrow { color:#a79f8f; }
+  .panel h2 { margin:6px 0 16px; font:600 22px/1.2 var(--serif); }
+  .results { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:#3a362e; border-radius:14px; overflow:hidden; margin-bottom:18px; }
+  .results div { background:#221f19; padding:12px; }
+  .results dt { font:500 11.5px/1.3 var(--sans); color:#a79f8f; letter-spacing:.02em; }
+  .results dd { margin:4px 0 0; font:700 21px/1.1 var(--sans); font-variant-numeric:tabular-nums; color:#fff; }
+  .results .wide { grid-column:1 / -1; }
+  .results .wide dd { font-size:28px; color:#ff9a77; }
+  .toggle { display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px; border-radius:12px; background:#2c2922; margin:0 0 14px; }
+  .toggle button { appearance:none; border:0; background:transparent; color:#bdb5a5; font:600 13px/1.2 var(--sans); padding:10px 6px; min-height:40px; border-radius:9px; cursor:pointer; }
+  .toggle button[aria-pressed="true"] { background:#efe9dc; color:var(--ink); }
+  .ctl { display:block; margin:0 0 12px; }
+  .ctl .top { display:flex; justify-content:space-between; align-items:baseline; gap:10px; font:13.5px/1.3 var(--sans); color:#cfc8b8; }
+  .ctl .top .v { font-weight:700; color:#fff; font-variant-numeric:tabular-nums; }
+  .ctl .top .v.unset { color:#ff9a77; font-weight:600; }
+  input[type="range"] { -webkit-appearance:none; appearance:none; width:100%; height:36px; margin:2px 0 0; background:transparent; cursor:pointer; --p:50%; }
+  input[type="range"]::-webkit-slider-runnable-track { height:6px; border-radius:99px; background:linear-gradient(90deg,#ff9a77 var(--p),#3d3930 var(--p)); }
+  input[type="range"]::-moz-range-track { height:6px; border-radius:99px; background:#3d3930; }
+  input[type="range"]::-moz-range-progress { height:6px; border-radius:99px; background:#ff9a77; }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance:none; width:22px; height:22px; margin-top:-8px; border-radius:50%; background:#fff; border:0; box-shadow:0 1px 4px rgba(0,0,0,.4); }
+  input[type="range"]::-moz-range-thumb { width:22px; height:22px; border-radius:50%; background:#fff; border:0; box-shadow:0 1px 4px rgba(0,0,0,.4); }
+  input[type="range"]:focus-visible { outline:2px solid #ff9a77; outline-offset:2px; border-radius:6px; }
+  .reset { appearance:none; border:1px solid #3d3930; background:transparent; color:#bdb5a5; font:600 12.5px/1 var(--sans); padding:10px 12px; border-radius:99px; cursor:pointer; margin-top:4px; }
+  .reset:hover { color:#fff; border-color:#6b655a; }
+  .divider { height:1px; background:#3a362e; margin:14px 0; }
+
+  /* Sources */
+  details.src { margin-top:44px; border-top:1px solid var(--rule); }
+  details.src summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; min-height:52px; font:600 14px/1.3 var(--sans); }
+  details.src summary::-webkit-details-marker { display:none; }
+  details.src summary::after { content:"+"; font:400 22px/1 var(--sans); color:var(--muted); }
+  details.src[open] summary::after { content:"−"; }
+  details.src p { font:13.5px/1.55 var(--sans); color:var(--muted); margin:0 0 10px; max-width:46em; }
+  details.src a { color:var(--ink); }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .links a { font:600 12.5px/1 var(--sans); text-decoration:none; padding:9px 12px; border:1px solid var(--rule); border-radius:99px; background:var(--card); }
+  .jump { display:inline-flex; align-items:center; gap:8px; margin-top:20px; padding:12px 16px; border-radius:99px; background:var(--ink); color:#efe9dc; font:600 14px/1 var(--sans); text-decoration:none; }
+  @media (min-width:960px) { .jump { display:none; } }
+  @media (max-width:600px) { .seg.drive { font-size:0; } }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
 </style>
 </head>
 <body>
-<main>
-  <p class="kicker">Rose Hollow Lane, Katy · Texas Children's</p>
-  <h1 id="hero">520 <span>hours a year in the car</span></h1>
-  <p class="deck">Two hours a day, Monday to Friday, 8 to 5. That is 13 weeks of 40-hour work. She said the drive is usually an hour with traffic, so each way starts at 60 minutes.</p>
-  <p class="deck">27.8 miles each way on I-10, no toll. On Tuesday, December 8, 2026, Apple Maps put the morning arrival at 8 at 1 hour 4 minutes. Leaving at 5, the faster ways back were 1 hour 15 minutes to 1 hour 26 minutes.</p>
-
-  <div class="cmp">
-    <article>
-      <h2>Driving</h2>
-      <p id="c-drive">$10,987</p>
-      <small id="c-drive-note">a year at 76¢ a mile. She drives.</small>
-    </article>
-    <article>
-      <h2>Park &amp; Ride</h2>
-      <p id="c-bus">$2,340</p>
-      <small>298 Katy Freeway / TMC, $4.50 each way. She is not driving.</small>
-    </article>
+<div class="wrap">
+  <div class="masthead">
+    <span class="dot"></span>
+    <span class="route-pill"><b>Rose Hollow Ln, Katy</b>
+      <svg width="22" height="10" viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5h19M15 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      <b>Texas Children's, TMC</b></span>
+    <span class="route-pill">I-10 · <span class="num" id="m-miles">27.8</span> mi</span>
   </div>
 
-  <form class="sliders" id="calc">
-    <div class="row" role="group" aria-label="How she is paid">
-      <button type="button" id="pay-year" aria-pressed="true">Yearly pay</button>
-      <button type="button" id="pay-hour" aria-pressed="false">Hourly pay</button>
-    </div>
-    <label><span id="pay-label">Yearly pay, not filled in</span> <span class="v" id="v-pay">Not set</span>
-      <input id="pay" type="range" min="0" max="150000" step="1000" value="0">
-    </label>
-    <label>One-way minutes <span class="v" id="v-mins">60 min</span>
-      <input id="mins" type="range" min="20" max="120" step="1" value="60">
-    </label>
-    <label>One-way miles <span class="v" id="v-miles">27.8 miles</span>
-      <input id="miles" type="range" min="10" max="45" step="0.1" value="27.8">
-    </label>
-    <label>Weekdays she drives <span class="v" id="v-days">260</span>
-      <input id="days" type="range" min="100" max="260" step="1" value="260">
-    </label>
-    <div class="row" role="group" aria-label="Car cost">
-      <button type="button" id="cost-gas" aria-pressed="false">Gas only, 23.5¢</button>
-      <button type="button" id="cost-full" aria-pressed="true">Full car cost, 76¢</button>
-    </div>
-    <label>Parking per month <span class="v" id="v-park">$0</span>
-      <input id="park" type="range" min="0" max="250" step="5" value="0">
-    </label>
-    <label>Tolls per day <span class="v" id="v-tolls">$0</span>
-      <input id="tolls" type="range" min="0" max="20" step="0.25" value="0">
-    </label>
-  </form>
-  <dl class="out">
-    <div><dt>Hours a day</dt><dd id="o-day">2</dd></div>
-    <div><dt>A year of her time</dt><dd id="o-time">Set pay</dd></div>
-    <div><dt>A year, time plus car</dt><dd id="o-all">$10,987 car</dd></div>
-  </dl>
+  <div class="grid">
+    <main>
+      <header class="hero">
+        <p class="eyebrow">The commute, by the numbers</p>
+        <h1 id="hero"><span id="h-hours">520</span></h1>
+        <p class="sub">hours a year in the car</p>
+        <p class="deck"><strong><span id="d-day">Two hours</span> a day</strong>, Monday to Friday, 8 to 5. That is <strong><span id="d-weeks">13</span> weeks of 40-hour work</strong>. She said the drive is usually an hour with traffic, so each way starts at 60 minutes.</p>
+        <div class="year" aria-label="Weeks of the year">
+          <div class="weeks" id="weeks"></div>
+          <div class="legend"><span>One square = one 40-hour work week</span><span><strong id="l-weeks">13</strong> of 52 spent driving</span></div>
+        </div>
+        <a class="jump" href="#calc">Change the numbers ↓</a>
+      </header>
 
-  <details>
-    <summary>Where these numbers come from</summary>
-    <p class="deck">Houston women earning $50,000 to $65,000 average 30.4 minutes one way. This drive starts at 60. That band is not her pay. Her pay is not filled in.</p>
-    <table>
-      <thead><tr><th>Wages</th><th class="n">Everyone</th><th class="n">Women</th></tr></thead>
-      <tbody>
-        <tr><td>Under $15,000</td><td class="n">27.1</td><td class="n">25.7</td></tr>
-        <tr><td>$15,000–$24,999</td><td class="n">28.0</td><td class="n">27.0</td></tr>
-        <tr><td>$25,000–$34,999</td><td class="n">28.8</td><td class="n">27.2</td></tr>
-        <tr><td>$35,000–$49,999</td><td class="n">31.9</td><td class="n">29.3</td></tr>
-        <tr><td>$50,000–$64,999</td><td class="n">31.9</td><td class="n">30.4</td></tr>
-        <tr><td>$65,000–$74,999</td><td class="n">32.1</td><td class="n">29.1</td></tr>
-        <tr><td>$75,000–$99,999</td><td class="n">33.3</td><td class="n">30.8</td></tr>
-        <tr><td>$100,000 or more</td><td class="n">34.5</td><td class="n">33.3</td></tr>
-      </tbody>
-    </table>
-    <footer>
-      <p>Miles and the Tuesday times are Apple Maps, Rose Hollow Lane, Katy 77450 to 6621 Fannin Street. Morning route is I-10, 27.8 miles, no toll, arrive by 8 a.m. The 5 p.m. return that day did not offer I-10 among the faster routes. 260 is every Monday through Friday. Holidays and days off are still in that count.</p>
-      <p>76¢ is the IRS business mileage rate for July–December 2026. 23.5¢ is the medical rate for those months. Neither is her gas receipt. Park &amp; Ride is the METRO 298 regular fare, $4.50 each boarding, weekdays about every 15 minutes. The bus price is the fare only.</p>
-      <p>Survey minutes are a weighted average of reported travel time. Census American Community Survey, 2024 public use file, Houston metro. Work-from-home is not in that average.</p>
-      <p><a href="https://www.google.com/maps/dir/Rose+Hollow+Ln,+Katy,+TX+77450/6621+Fannin+St,+Houston,+TX+77030">Route</a> · <a href="https://www.ridemetro.org/riding-metro/transit-services/park-and-ride-bus/route-details/298-katy-freeway-tmc">METRO 298</a> · <a href="https://www.irs.gov/tax-professionals/standard-mileage-rates">IRS rates</a> · <a href="https://www2.census.gov/programs-surveys/acs/data/pums/2024/1-Year/csv_ptx.zip">Census file</a></p>
-    </footer>
-  </details>
-</main>
+      <section class="block">
+        <p class="eyebrow">01 · The day</p>
+        <h2 id="day-h">Leave at 7:00, home at 6:00</h2>
+        <p class="lede">A workday at 8 to 5 with the drive on both ends.</p>
+        <div class="day">
+          <div class="track" id="track">
+            <div class="seg drive" id="seg-am"></div>
+            <div class="seg work" id="seg-work">Work 8–5</div>
+            <div class="seg drive" id="seg-pm"></div>
+          </div>
+          <div class="ticks" id="ticks"></div>
+          <div class="times">
+            <div>Leave home<strong id="t-leave">6:56</strong></div>
+            <div>In the car<strong id="t-car">2 hr</strong></div>
+            <div>Home by<strong id="t-home">6:00</strong></div>
+          </div>
+          <p class="note"><b>Tuesday, December 8, 2026, Apple Maps:</b> arriving at 8 on I-10, no toll, took 1 hour 4 minutes. Leaving at 5, the faster ways back were 1 hour 15 minutes to 1 hour 26 minutes.</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <p class="eyebrow">02 · The cost</p>
+        <h2>Drive it, or ride the 298</h2>
+        <p class="lede">Same trip, two ways to pay for it.</p>
+        <div class="costs">
+          <article class="cost drive">
+            <header><h3>Driving</h3><span class="big" id="c-drive">$10,987<small> /yr</small></span></header>
+            <div class="bar"><b id="b-drive" style="width:100%"></b></div>
+            <p id="c-drive-note">A year at 76¢ a mile. She drives.</p>
+          </article>
+          <article class="cost bus">
+            <header><h3>Park &amp; Ride</h3><span class="big" id="c-bus">$2,340<small> /yr</small></span></header>
+            <div class="bar"><b id="b-bus" style="width:21%"></b></div>
+            <p>METRO 298 Katy Freeway / TMC, $4.50 each way. She is not driving.</p>
+          </article>
+          <div class="gap">Difference: <strong id="c-gap">$8,647 a year</strong></div>
+        </div>
+      </section>
+
+      <section class="block">
+        <p class="eyebrow">03 · Next to Houston</p>
+        <h2 id="census-h">Houston women average 26 to 33 minutes. This drive is 60.</h2>
+        <p class="lede">Average one-way trip by yearly wages, Houston metro, 2024. People who left home for work.</p>
+        <div class="seg-ctl" role="group" aria-label="Who">
+          <button type="button" id="who-w" aria-pressed="true">Women</button>
+          <button type="button" id="who-a" aria-pressed="false">Everyone</button>
+        </div>
+        <div class="chart" id="chart"></div>
+      </section>
+
+      <details class="src">
+        <summary>Where these numbers come from</summary>
+        <p>Miles and the Tuesday times are Apple Maps, Rose Hollow Lane, Katy 77450 to 6621 Fannin Street. Morning route is I-10, 27.8 miles, no toll, arrive by 8 a.m. The 5 p.m. return that day did not offer I-10 among the faster routes. 260 is every Monday through Friday. Holidays and days off are still in that count.</p>
+        <p>76¢ is the IRS business mileage rate for July–December 2026. 23.5¢ is the medical rate for those months. Neither is her gas receipt. Park &amp; Ride is the METRO 298 regular fare, $4.50 each boarding, weekdays about every 15 minutes. The bus price is the fare only.</p>
+        <p>Survey minutes are a weighted average of reported travel time. Census American Community Survey, 2024 public use file, Houston metro. Work-from-home is not in that average. The wage bands are not her pay; her pay is not filled in unless you set it.</p>
+        <div class="links">
+          <a href="https://www.google.com/maps/dir/Rose+Hollow+Ln,+Katy,+TX+77450/6621+Fannin+St,+Houston,+TX+77030">Route</a>
+          <a href="https://www.ridemetro.org/riding-metro/transit-services/park-and-ride-bus/route-details/298-katy-freeway-tmc">METRO 298</a>
+          <a href="https://www.irs.gov/tax-professionals/standard-mileage-rates">IRS rates</a>
+          <a href="https://www2.census.gov/programs-surveys/acs/data/pums/2024/1-Year/csv_ptx.zip">Census file</a>
+        </div>
+      </details>
+    </main>
+
+    <aside class="panel" id="calc" aria-label="Change the numbers">
+      <p class="eyebrow">Try it</p>
+      <h2>Change the numbers</h2>
+      <dl class="results">
+        <div><dt>Hours a day</dt><dd id="o-day">2</dd></div>
+        <div><dt>Hours a year</dt><dd id="o-hours">520</dd></div>
+        <div><dt>Car, a year</dt><dd id="o-car">$10,987</dd></div>
+        <div><dt>Her time, a year</dt><dd id="o-time">Set pay</dd></div>
+        <div class="wide"><dt id="o-all-l">Time plus car, a year</dt><dd id="o-all">$10,987 car</dd></div>
+      </dl>
+
+      <div class="toggle" role="group" aria-label="How she is paid">
+        <button type="button" id="pay-year" aria-pressed="true">Yearly pay</button>
+        <button type="button" id="pay-hour" aria-pressed="false">Hourly pay</button>
+      </div>
+      <label class="ctl"><span class="top"><span id="pay-label">Yearly pay</span><span class="v unset" id="v-pay">Not set</span></span>
+        <input id="pay" type="range" min="0" max="150000" step="1000" value="0"></label>
+      <div class="divider"></div>
+      <label class="ctl"><span class="top"><span>One-way minutes</span><span class="v" id="v-mins">60 min</span></span>
+        <input id="mins" type="range" min="20" max="120" step="1" value="60"></label>
+      <label class="ctl"><span class="top"><span>One-way miles</span><span class="v" id="v-miles">27.8 mi</span></span>
+        <input id="miles" type="range" min="10" max="45" step="0.1" value="27.8"></label>
+      <label class="ctl"><span class="top"><span>Weekdays she drives</span><span class="v" id="v-days">260</span></span>
+        <input id="days" type="range" min="100" max="260" step="1" value="260"></label>
+      <div class="divider"></div>
+      <div class="toggle" role="group" aria-label="Car cost">
+        <button type="button" id="cost-gas" aria-pressed="false">Gas only, 23.5¢</button>
+        <button type="button" id="cost-full" aria-pressed="true">Full car cost, 76¢</button>
+      </div>
+      <label class="ctl"><span class="top"><span>Parking per month</span><span class="v" id="v-park">$0</span></span>
+        <input id="park" type="range" min="0" max="250" step="5" value="0"></label>
+      <label class="ctl"><span class="top"><span>Tolls per day</span><span class="v" id="v-tolls">$0.00</span></span>
+        <input id="tolls" type="range" min="0" max="20" step="0.25" value="0"></label>
+      <button type="button" class="reset" id="reset">Reset to her numbers</button>
+    </aside>
+  </div>
+</div>
 <script>
 (function () {
-  var payMode = "year";
-  var cash = 0.76;
-  var pay = document.getElementById("pay");
-  var mins = document.getElementById("mins");
-  var miles = document.getElementById("miles");
-  var days = document.getElementById("days");
-  var park = document.getElementById("park");
-  var tolls = document.getElementById("tolls");
+  var $ = function (id) { return document.getElementById(id); };
+  var payMode = "year", cash = 0.76, who = "w";
+  var pay = $("pay"), mins = $("mins"), miles = $("miles"), days = $("days"), park = $("park"), tolls = $("tolls");
+  var inputs = [pay, mins, miles, days, park, tolls];
+  var DEFAULTS = { mins: 60, miles: 27.8, days: 260, park: 0, tolls: 0 };
+  var BANDS = [
+    { l: "Under $15k", lo: 0, w: 25.7, a: 27.1 },
+    { l: "$15k–$24.9k", lo: 15000, w: 27.0, a: 28.0 },
+    { l: "$25k–$34.9k", lo: 25000, w: 27.2, a: 28.8 },
+    { l: "$35k–$49.9k", lo: 35000, w: 29.3, a: 31.9 },
+    { l: "$50k–$64.9k", lo: 50000, w: 30.4, a: 31.9 },
+    { l: "$65k–$74.9k", lo: 65000, w: 29.1, a: 32.1 },
+    { l: "$75k–$99.9k", lo: 75000, w: 30.8, a: 33.3 },
+    { l: "$100k or more", lo: 100000, w: 33.3, a: 34.5 }
+  ];
+  var START = 5 * 60, SPAN = 15 * 60; // timeline 5 a.m. to 8 p.m.
 
-  function money(n, digits) {
-    return n.toLocaleString("en-US", {
-      style: "currency",
-      currency: "USD",
-      minimumFractionDigits: digits,
-      maximumFractionDigits: digits
-    });
-  }
+  function money(n, d) { return n.toLocaleString("en-US", { style: "currency", currency: "USD", minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function clock(t) { var h = Math.floor(t / 60), m = Math.round(t % 60); if (m === 60) { h++; m = 0; } var h12 = ((h + 11) % 12) + 1; return h12 + ":" + (m < 10 ? "0" : "") + m; }
+  function hrs(min) { var h = Math.floor(min / 60), m = Math.round(min % 60); return (h ? h + " hr" : "") + (h && m ? " " : "") + (m ? m + " min" : ""); }
+  function words(h) { var n = ["Zero","One","Two","Three","Four"]; return (Math.abs(h - Math.round(h)) < 0.01 && n[Math.round(h)]) ? n[Math.round(h)] + (Math.round(h) === 1 ? " hour" : " hours") : (Math.round(h * 10) / 10) + " hours"; }
+  function fill(el) { var p = (el.value - el.min) / (el.max - el.min) * 100; el.style.setProperty("--p", p + "%"); }
+  function pct(t) { return ((t - START) / SPAN * 100); }
+
+  // build weeks grid + ticks once
+  var wk = $("weeks"); for (var i = 0; i < 52; i++) { var c = document.createElement("i"); c.appendChild(document.createElement("b")); wk.appendChild(c); }
+  var tk = $("ticks"); [6, 8, 10, 12, 14, 16, 18].forEach(function (h) { var s = document.createElement("span"); s.style.left = pct(h * 60) + "%"; s.textContent = ((h + 11) % 12 + 1) + (h < 12 ? "a" : "p"); tk.appendChild(s); });
 
   function setPayScale() {
-    if (payMode === "hour") {
-      pay.min = "0"; pay.max = "80"; pay.step = "0.5";
-      document.getElementById("pay-label").textContent = "Hourly pay, not filled in";
-    } else {
-      pay.min = "0"; pay.max = "150000"; pay.step = "1000";
-      document.getElementById("pay-label").textContent = "Yearly pay, not filled in";
-    }
+    if (payMode === "hour") { pay.min = "0"; pay.max = "80"; pay.step = "0.5"; $("pay-label").textContent = "Hourly pay"; }
+    else { pay.min = "0"; pay.max = "150000"; pay.step = "1000"; $("pay-label").textContent = "Yearly pay"; }
   }
+  function press(on, off) { $(on).setAttribute("aria-pressed", "true"); $(off).setAttribute("aria-pressed", "false"); }
 
   function paint() {
-    var p = Number(pay.value);
-    var m = Number(mins.value);
-    var mi = Number(miles.value);
-    var d = Number(days.value);
-    var pk = Number(park.value);
-    var tl = Number(tolls.value);
-    var hours = 2 * d * m / 60;
-    var dayHours = 2 * m / 60;
+    var p = +pay.value, m = +mins.value, mi = +miles.value, d = +days.value, pk = +park.value, tl = +tolls.value;
+    var hours = 2 * d * m / 60, dayHours = 2 * m / 60;
     var carYear = 2 * d * (mi * cash + tl) + pk * 12;
     var busYear = 4.5 * 2 * d;
     var minute = payMode === "hour" ? p / 60 : p / 2080 / 60;
     var timeYear = 2 * d * m * minute;
-    document.getElementById("hero").firstChild.textContent = Math.round(hours).toLocaleString("en-US") + " ";
-    document.getElementById("v-pay").textContent = p === 0 ? "Not set" : (payMode === "hour" ? money(p, 2) + "/hr" : money(p, 0));
-    document.getElementById("v-mins").textContent = m + " min";
-    document.getElementById("v-miles").textContent = mi.toFixed(1) + " miles";
-    document.getElementById("v-days").textContent = String(d);
-    document.getElementById("v-park").textContent = money(pk, 0);
-    document.getElementById("v-tolls").textContent = money(tl, 2);
-    document.getElementById("c-drive").textContent = money(carYear, 0);
-    document.getElementById("c-drive-note").textContent = "a year at " + Math.round(cash * 100) + "¢ a mile. She drives.";
-    document.getElementById("c-bus").textContent = money(busYear, 0);
-    document.getElementById("o-day").textContent = (Math.round(dayHours * 10) / 10).toLocaleString("en-US");
-    document.getElementById("o-time").textContent = p === 0 ? "Set pay" : money(timeYear, 0);
-    document.getElementById("o-all").textContent = p === 0 ? money(carYear, 0) + " car" : money(timeYear + carYear, 0);
+    var yearly = payMode === "hour" ? p * 2080 : p;
+    var weeks = hours / 40;
+
+    inputs.forEach(fill);
+    // hero
+    $("h-hours").textContent = Math.round(hours).toLocaleString("en-US");
+    $("d-day").textContent = words(dayHours);
+    $("d-weeks").textContent = (Math.round(weeks * 10) / 10).toLocaleString("en-US");
+    $("l-weeks").textContent = (Math.round(weeks * 10) / 10).toLocaleString("en-US");
+    $("m-miles").textContent = mi.toFixed(1);
+    Array.prototype.forEach.call(wk.children, function (c, i) { var f = Math.max(0, Math.min(1, weeks - i)); c.firstChild.style.transform = "scaleX(" + f + ")"; });
+
+    // day timeline
+    var leave = 8 * 60 - m, home = 17 * 60 + m;
+    var am = $("seg-am"), wkS = $("seg-work"), pm = $("seg-pm");
+    am.style.left = pct(leave) + "%"; am.style.width = (m / SPAN * 100) + "%"; am.textContent = m >= 45 ? hrs(m) : "";
+    wkS.style.left = pct(480) + "%"; wkS.style.width = (540 / SPAN * 100) + "%";
+    pm.style.left = pct(1020) + "%"; pm.style.width = (m / SPAN * 100) + "%"; pm.textContent = m >= 45 ? hrs(m) : "";
+    $("t-leave").textContent = clock(leave) + (leave < 720 ? " a.m." : " p.m.");
+    $("t-car").textContent = hrs(2 * m);
+    $("t-home").textContent = clock(home) + " p.m.";
+    $("day-h").textContent = "Leave at " + clock(leave) + ", home at " + clock(home);
+
+    // costs
+    var mx = Math.max(carYear, busYear, 1);
+    $("c-drive").innerHTML = money(carYear) + "<small> /yr</small>";
+    $("c-bus").innerHTML = money(busYear) + "<small> /yr</small>";
+    $("b-drive").style.width = (carYear / mx * 100) + "%";
+    $("b-bus").style.width = (busYear / mx * 100) + "%";
+    $("c-drive-note").textContent = "A year at " + (cash === 0.235 ? "23.5" : "76") + "¢ a mile" + (pk ? ", plus parking" : "") + (tl ? ", plus tolls" : "") + ". She drives.";
+    var gap = carYear - busYear;
+    $("c-gap").textContent = money(Math.abs(gap)) + " a year " + (gap >= 0 ? "more to drive" : "more for the bus");
+
+    // census chart
+    var key = who, vals = BANDS.map(function (b) { return b[key]; });
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+    var scale = Math.max(m, hi);
+    var mineIdx = -1; if (p > 0) { BANDS.forEach(function (b, i) { if (yearly >= b.lo) mineIdx = i; }); }
+    var html = BANDS.map(function (b, i) {
+      return '<div class="crow' + (i === mineIdx ? ' mine' : '') + '"><span class="lbl">' + b.l + (i === mineIdx ? ' ◂' : '') + '</span><span><span class="b" style="display:block;width:' + (b[key] / scale * 100) + '%"></span></span><span class="val">' + b[key].toFixed(1) + '</span></div>';
+    }).join("");
+    html += '<div class="crow this"><span class="lbl">This drive</span><span><span class="b" style="display:block;width:' + (m / scale * 100) + '%"></span></span><span class="val">' + m + '</span></div>';
+    html += '<p class="foot">Minutes, one way. ' + (who === "w" ? "Women" : "Everyone") + ', Houston metro, Census ACS 2024.' + (mineIdx >= 0 ? ' Highlighted: the band her pay falls in.' : '') + '</p>';
+    $("chart").innerHTML = html;
+    $("census-h").textContent = (who === "w" ? "Houston women" : "Houston") + " average " + Math.round(lo) + " to " + Math.round(hi) + " minutes. This drive is " + m + ".";
+
+    // panel
+    $("v-pay").textContent = p === 0 ? "Not set" : (payMode === "hour" ? money(p, 2) + "/hr" : money(p));
+    $("v-pay").classList.toggle("unset", p === 0);
+    $("v-mins").textContent = m + " min";
+    $("v-miles").textContent = mi.toFixed(1) + " mi";
+    $("v-days").textContent = String(d);
+    $("v-park").textContent = money(pk);
+    $("v-tolls").textContent = money(tl, 2);
+    $("o-day").textContent = (Math.round(dayHours * 10) / 10).toLocaleString("en-US");
+    $("o-hours").textContent = Math.round(hours).toLocaleString("en-US");
+    $("o-car").textContent = money(carYear);
+    $("o-time").textContent = p === 0 ? "Set pay" : money(timeYear);
+    $("o-all").textContent = p === 0 ? money(carYear) + " car" : money(timeYear + carYear);
   }
 
-  ["input", "change"].forEach(function (ev) {
-    [pay, mins, miles, days, park, tolls].forEach(function (el) { el.addEventListener(ev, paint); });
-  });
-
-  document.getElementById("pay-year").addEventListener("click", function () {
-    payMode = "year"; pay.value = "0"; setPayScale();
-    this.setAttribute("aria-pressed", "true");
-    document.getElementById("pay-hour").setAttribute("aria-pressed", "false");
-    paint();
-  });
-  document.getElementById("pay-hour").addEventListener("click", function () {
-    payMode = "hour"; pay.value = "0"; setPayScale();
-    this.setAttribute("aria-pressed", "true");
-    document.getElementById("pay-year").setAttribute("aria-pressed", "false");
-    paint();
-  });
-  document.getElementById("cost-gas").addEventListener("click", function () {
-    cash = 0.235;
-    this.setAttribute("aria-pressed", "true");
-    document.getElementById("cost-full").setAttribute("aria-pressed", "false");
-    paint();
-  });
-  document.getElementById("cost-full").addEventListener("click", function () {
-    cash = 0.76;
-    this.setAttribute("aria-pressed", "true");
-    document.getElementById("cost-gas").setAttribute("aria-pressed", "false");
-    paint();
-  });
-
-  setPayScale();
-  paint();
+  inputs.forEach(function (el) { el.addEventListener("input", paint); el.addEventListener("change", paint); });
+  $("pay-year").onclick = function () { payMode = "year"; pay.value = "0"; setPayScale(); press("pay-year", "pay-hour"); paint(); };
+  $("pay-hour").onclick = function () { payMode = "hour"; pay.value = "0"; setPayScale(); press("pay-hour", "pay-year"); paint(); };
+  $("cost-gas").onclick = function () { cash = 0.235; press("cost-gas", "cost-full"); paint(); };
+  $("cost-full").onclick = function () { cash = 0.76; press("cost-full", "cost-gas"); paint(); };
+  $("who-w").onclick = function () { who = "w"; press("who-w", "who-a"); paint(); };
+  $("who-a").onclick = function () { who = "a"; press("who-a", "who-w"); paint(); };
+  $("reset").onclick = function () {
+    mins.value = DEFAULTS.mins; miles.value = DEFAULTS.miles; days.value = DEFAULTS.days; park.value = DEFAULTS.park; tolls.value = DEFAULTS.tolls;
+    payMode = "year"; setPayScale(); pay.value = "0"; press("pay-year", "pay-hour");
+    cash = 0.76; press("cost-full", "cost-gas"); paint();
+  };
+  setPayScale(); paint();
 })();
 </script>
 </body>
