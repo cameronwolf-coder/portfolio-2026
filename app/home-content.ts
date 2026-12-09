@@ -37,8 +37,8 @@ export const portfolioProjects = [
   },
   {
     number: "04",
-    title: "Paid-search waste audits & executive AI brains",
-    system: "Catch overpriced keywords bleeding budget every week and connect scattered company docs into authenticated executive dashboards and RAG knowledge bases.",
+    title: "Paid-search waste audits & private company AI brains",
+    system: "Catch overpriced keywords bleeding budget every week and turn scattered internal docs into an authenticated company AI brain and executive dashboard.",
     outcome: "Zero-mismatch weekly search audits and instant answers for leadership.",
   },
   {
@@ -85,4 +85,28 @@ export const documentationSteps = [
   ["Bandaid: Vibe-coded scripts", "Foundation: Auditable systems. Clean CRM schemas, documented metric contracts, and automated checks that survive turnover and buyer diligence."],
   ["Bandaid: Blind budget scaling", "Foundation: Math before spend. Stress-tested CPC ceilings and payback models that catch margin leaks before ad spend scales."],
   ["Bandaid: Fragile AI demos", "Foundation: Guardrailed production loops. Isolated credentials, deterministic QA gates, and daily reporting ready for a board deck."],
+] as const;
+
+export const advisorySprints = [
+  {
+    number: "01",
+    duration: "14 Days",
+    title: "CAC & Attribution Truth",
+    forWho: "Teams spending $30K+/mo where ad dashboards and Stripe do not agree.",
+    deliverable: "Reconciled database-to-Stripe revenue contract, ad-level Meta/Google attribution fix, and a board-ready CAC & payback model.",
+  },
+  {
+    number: "02",
+    duration: "14 Days",
+    title: "Paid-Search Waste & AEO Audit",
+    forWho: "High-CPC or multi-geo teams losing margin on bad keywords while sitting on unmeasured organic demand.",
+    deliverable: "Keyword-level CPC ceiling audit, immediate spend cuts, and a prioritized SEO/AEO footprint map with automated weekly tracking.",
+  },
+  {
+    number: "03",
+    duration: "14-21 Days",
+    title: "Guardrailed AI Growth Ops",
+    forWho: "Lean teams that want 3x growth output without hiring 3 coordinators or shipping brittle scripts.",
+    deliverable: "One live production workflow (private company AI brain over internal docs, competitive intel, or daily exec reporting) with hard QA gates.",
+  },
 ] as const;

@@ -82,13 +82,13 @@ export const caseStudies: CaseStudy[] = [
       { value: "Daily", label: "Automated Exec Intel" },
     ],
     situation:
-      "Abode Money (backed by Sequoia and Drive Capital) was scaling automated homeowner property-tax savings into a broader recurring personal finance platform. Rapid paid growth had outpaced attribution instrumentation, creative-level CPA visibility, and organic search measurement.",
+      "Abode Money (backed by Sequoia and Drive Capital) was scaling automated homeowner property-tax savings into a broader recurring personal finance platform. Rapid paid growth had outpaced attribution tracking, ad-level CPA visibility, and organic search measurement.",
     insight:
-      "Scaling paid spend blindly without creative-to-revenue attribution or strict unit-economics ceilings burns margin fast. Locking down the PostHog property-grain metric contract, mathematically stress-testing new offers before scaling, and activating an unmeasured multi-thousand-URL local footprint creates compounding growth without linear ad spend.",
+      "Scaling paid spend without reconciling ad platforms to real database revenue burns margin fast. Locking down a single board-ready metric contract, mathematically stress-testing new offers before scaling, and activating an unmeasured 3,973-page local SEO footprint builds compounding growth without linear ad spend.",
     action:
-      "Defined the canonical PostHog property-grain funnel and charge-grain revenue contract, specified the missing utm_content and ad_id Data Warehouse join for creative-level CPA reporting, built interactive CAC and trial unit-economics models with leadership, inventoried 3,973 live county-level pages for $0-CAC organic/AEO capture, and deployed automated daily PostHog, competitive, and creative intelligence pipelines.",
+      "Reconciled PostHog funnels and Stripe charge revenue into one canonical contract, specified the missing ad-level Meta join (utm_content and ad_id) for true creative CPA reporting, built interactive CAC and free-trial stress-test models with leadership, mapped 3,973 live county pages for $0-CAC organic/AEO capture, and deployed automated daily growth and competitive intelligence pipelines.",
     result:
-      "Aligned executive leadership, external media buyers, engineering, and lifecycle operations around a single verified metric contract, preventing premature spend on unvalidated trial assumptions while building an automated technical growth foundation.",
+      "Aligned executive leadership, external media buyers, engineering, and lifecycle operations around one verified set of board-ready numbers, preventing premature spend on unvalidated trial assumptions while building an automated technical growth foundation.",
   },
   {
     slug: "truv",

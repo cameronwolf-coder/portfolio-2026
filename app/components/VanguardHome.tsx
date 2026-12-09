@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  advisorySprints,
   documentationSteps,
   portfolioProjects,
   principles,
@@ -17,7 +18,7 @@ const EASE = [0.32, 0.72, 0, 1] as const;
 const navItems = [
   { href: "#systems", label: "Systems" },
   { href: "#proof", label: "Proof" },
-  { href: "#method", label: "Method" },
+  { href: "#sprints", label: "Sprints" },
   { href: "/cac", label: "CAC Tool" },
 ] as const;
 
@@ -645,6 +646,56 @@ export default function VanguardHome() {
                 </aside>
               </div>
             </Reveal>
+          </div>
+        </section>
+
+        {/* SPRINTS — 3 Scannable Referenceable 14-Day Scopes */}
+        <section id="sprints" aria-labelledby="sprints-title" className="py-24 md:py-36">
+          <Reveal className="max-w-3xl">
+            <span className="inline-block rounded-full bg-white/[0.04] px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#C9A84C] ring-1 ring-white/10">
+              Selective 14-day founder sprints
+            </span>
+            <h2
+              id="sprints-title"
+              className="mt-5 text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-[#F5F4F0] leading-[1.08]"
+            >
+              Three scoped engagements that ship a real foundation in two weeks.
+            </h2>
+          </Reveal>
+
+          <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {advisorySprints.map((sprint, idx) => (
+              <Reveal key={sprint.number} delay={idx * 0.08}>
+                <div className="h-full rounded-[2rem] bg-white/[0.035] p-1.5 ring-1 ring-white/10 transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1">
+                  <article className="flex h-full flex-col justify-between gap-6 rounded-[calc(2rem-0.375rem)] bg-[#0B0B0E] p-7 shadow-[inset_0_1px_1px_rgba(255,255,255,0.12)]">
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-xs tracking-[0.2em] text-[#C9A84C]">
+                          SPRINT {sprint.number}
+                        </span>
+                        <span className="rounded-full bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#A1A1AA] ring-1 ring-white/[0.08]">
+                          {sprint.duration}
+                        </span>
+                      </div>
+                      <h3 className="mt-4 text-xl font-medium tracking-tight text-[#F5F4F0]">
+                        {sprint.title}
+                      </h3>
+                      <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA]">
+                        {sprint.forWho}
+                      </p>
+                    </div>
+                    <div className="border-t border-white/[0.08] pt-4">
+                      <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#71717A]">
+                        What ships
+                      </span>
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#E5D3A3]">
+                        {sprint.deliverable}
+                      </p>
+                    </div>
+                  </article>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </section>
 
