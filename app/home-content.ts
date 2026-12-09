@@ -1,18 +1,18 @@
 export const principles = [
   {
     number: "01",
-    title: "Business impact first",
-    body: "A project earns space when it changes a revenue outcome: lead quality, conversion, response time, operating cost, retention, or expansion.",
+    title: "Revenue truth before spend",
+    body: "Catch SQL revenue fan-outs, broken ad_id joins, and bad free-trial CPC math before scaling paid budgets.",
   },
   {
     number: "02",
-    title: "Real constraints",
-    body: "Strong work includes incomplete data, conflicting systems, edge cases, human handoffs, and the decisions that made the system reliable.",
+    title: "Full-funnel, not outbound spam",
+    body: "Top-of-funnel enrichment is a commodity. Real leverage lives in warehouse attribution, paid unit economics, programmatic AEO/SEO, and lifecycle conversion.",
   },
   {
     number: "03",
-    title: "The whole workflow",
-    body: "Show the path from source to enrichment, scoring, routing, action, CRM update, and measurement. Hiring managers need to see the connective tissue.",
+    title: "Production AI with hard guardrails",
+    body: "Deterministic QA gates, isolated client credentials, and token-disciplined agent loops that ship daily work instead of fragile demos.",
   },
 ] as const;
 

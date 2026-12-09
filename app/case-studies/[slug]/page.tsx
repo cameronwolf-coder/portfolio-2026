@@ -1,14 +1,8 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { caseStudies, getAllSlugs, getCaseStudy } from "../data";
-import {
-  CASE_STUDY_ACCESS_COOKIE,
-  hasCaseStudyAccess,
-} from "../gate";
-import { CaseStudyGateForm } from "./CaseStudyGateForm";
 
 export function generateStaticParams() {
   return getAllSlugs().map((slug) => ({ slug }));
@@ -41,11 +35,6 @@ export default async function CaseStudyPage({
   const { slug } = await params;
   const cs = getCaseStudy(slug);
   if (!cs) notFound();
-
-  const cookieStore = await cookies();
-  const accessGranted = hasCaseStudyAccess(
-    cookieStore.get(CASE_STUDY_ACCESS_COOKIE)?.value,
-  );
 
   const currentIndex = caseStudies.findIndex((c) => c.slug === slug);
   const nextStudy = caseStudies[(currentIndex + 1) % caseStudies.length];
@@ -117,36 +106,28 @@ export default async function CaseStudyPage({
         </div>
       </section>
 
-      {accessGranted ? (
-        <section className="section-dark px-6 pb-20 md:px-[71px]">
-          <div className="mx-auto max-w-[900px] space-y-16">
-            {sections.map((section, index) => (
-              <div key={section.label}>
-                <div className="mb-6 flex items-center gap-4">
-                  <span
-                    className={`text-xs font-mono ${accentText} tracking-widest`}
-                  >
-                    0{index + 1}
-                  </span>
-                  <div className={`h-px flex-1 ${accentBorder} border-t`} />
-                </div>
-                <h2 className="mb-4 text-2xl font-black tracking-tight text-dark-text sm:text-3xl">
-                  {section.label}
-                </h2>
-                <p className="text-base leading-relaxed text-dark-muted sm:text-lg">
-                  {section.body}
-                </p>
+      <section className="section-dark px-6 pb-20 md:px-[71px]">
+        <div className="mx-auto max-w-[900px] space-y-16">
+          {sections.map((section, index) => (
+            <div key={section.label}>
+              <div className="mb-6 flex items-center gap-4">
+                <span
+                  className={`text-xs font-mono ${accentText} tracking-widest`}
+                >
+                  0{index + 1}
+                </span>
+                <div className={`h-px flex-1 ${accentBorder} border-t`} />
               </div>
-            ))}
-          </div>
-        </section>
-      ) : (
-        <section className="section-dark px-6 pb-20 md:px-[71px]">
-          <div className="mx-auto max-w-[900px]">
-            <CaseStudyGateForm slug={slug} accent={cs.accent} />
-          </div>
-        </section>
-      )}
+              <h2 className="mb-4 text-2xl font-black tracking-tight text-dark-text sm:text-3xl">
+                {section.label}
+              </h2>
+              <p className="text-base leading-relaxed text-dark-muted sm:text-lg">
+                {section.body}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       {/* Footer CTAs */}
       <section className="section-dark px-6 md:px-[71px] pb-20">

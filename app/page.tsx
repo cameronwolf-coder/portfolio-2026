@@ -74,7 +74,7 @@ export default function Home() {
         <nav className={styles.nav} aria-label="Primary navigation">
           <a href="#systems">Systems</a>
           <a href="#proof">Proof</a>
-          <a href="#method">Method</a>
+          <Link href="/cac">CAC Tool</Link>
         </nav>
         <a className={styles.headerContact} href="mailto:cameron@cameronwolf.info">
           Email Cameron
@@ -115,8 +115,8 @@ export default function Home() {
 
         <section className={`${styles.manifesto} ${styles.reveal}`} aria-labelledby="principles-title">
           <div className={styles.manifestoIntro}>
-            <p>What the work has to prove</p>
-            <h2 id="principles-title">A portfolio should explain the business, not decorate the tools.</h2>
+            <p>Full-funnel growth engineering</p>
+            <h2 id="principles-title">Revenue truth, paid unit economics, and production code in one seat.</h2>
           </div>
           <div className={styles.principleCloud}>
             {principles.map((principle) => (
@@ -219,6 +219,9 @@ export default function Home() {
             <p>Happy to trade notes with other founders and operators, or take on a short 14-day sprint around CAC modeling, PostHog attribution, paid-search waste, or AI GTM workflows.</p>
             <div className={styles.contactLinks}>
               <a href="mailto:cameron@cameronwolf.info">Email Cameron</a>
+              <Link href="/cac">
+                Try the CAC Ceiling Tool <span aria-hidden="true">→</span>
+              </Link>
               <a href="https://www.linkedin.com/in/camwolf/" target="_blank" rel="noopener noreferrer">
                 LinkedIn <span aria-hidden="true">↗</span>
               </a>
