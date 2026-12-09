@@ -103,20 +103,20 @@ export default function Home() {
           </div>
 
           <div className={styles.heroStatement}>
-            <p>I build the attribution, CAC, and AI growth systems behind measurable revenue.</p>
+            <p>Anyone can vibe-code a growth bandaid. I build the unit economics, attribution, and AI systems that hold up in a board meeting and get companies acquired.</p>
             <div>
-              <span>Unit economics</span>
-              <span>PostHog &amp; SQL</span>
-              <span>Programmatic AEO/SEO</span>
-              <span>AI GTM systems</span>
+              <span>Board-ready CAC</span>
+              <span>Revenue attribution</span>
+              <span>Organic &amp; AEO</span>
+              <span>Production AI ops</span>
             </div>
           </div>
         </section>
 
         <section className={`${styles.manifesto} ${styles.reveal}`} aria-labelledby="principles-title">
           <div className={styles.manifestoIntro}>
-            <p>Full-funnel growth engineering</p>
-            <h2 id="principles-title">Revenue truth, paid unit economics, and production code in one seat.</h2>
+            <p>Experience goes deeper than prompts</p>
+            <h2 id="principles-title">Healthy growth foundations, board-ready metrics, and production code in one seat.</h2>
           </div>
           <div className={styles.principleCloud}>
             {principles.map((principle) => (
@@ -134,8 +134,8 @@ export default function Home() {
             <h2 id="systems-title">SYSTEMS</h2>
           </div>
           <div className={`${styles.chapterIntro} ${styles.reveal}`}>
-            <p>5 builds worth keeping</p>
-            <h3>Revenue infrastructure that survives real inputs, real handoffs, and a bad Tuesday.</h3>
+            <p>5 systems founders actually need</p>
+            <h3>Growth infrastructure built for board meetings, real scale, and buyer diligence.</h3>
           </div>
           <div className={styles.projectRail} tabIndex={0} aria-label="Portfolio systems, scroll horizontally for more">
             {portfolioProjects.map((project) => (
@@ -158,7 +158,7 @@ export default function Home() {
           </div>
           <div className={`${styles.chapterIntro} ${styles.reveal}`}>
             <p>Selected work</p>
-            <h3>Built under pressure. Measured in customers, pipeline, and an acquisition.</h3>
+            <h3>Built under pressure. Measured in revenue, clean data, and two acquisitions.</h3>
           </div>
           <div className={styles.proofGrid}>
             {proof.map((item) => (
@@ -180,8 +180,8 @@ export default function Home() {
             <h2 id="method-title">METHOD</h2>
           </div>
           <div className={`${styles.chapterIntro} ${styles.reveal}`}>
-            <p>How I document a build</p>
-            <h3>Start with the bottleneck. Show the decisions. End with what changed.</h3>
+            <p>Why expertise matters</p>
+            <h3>Quick fixes break when spend scales. Foundations compound through an exit.</h3>
           </div>
           <div className={styles.methodGrid}>
             <ol className={styles.documentationList}>
@@ -213,10 +213,10 @@ export default function Home() {
         <section id="contact" className={styles.contact}>
           <div className={styles.contactCopy}>
             <p>Growth Lead at Abode Money · Not actively looking</p>
-            <h2>Focused full-time at Abode. Open to the occasional founder advisory sprint.</h2>
+            <h2>Focused full-time at Abode. Open to selective 14-day founder sprints.</h2>
           </div>
           <div className={styles.contactDetails}>
-            <p>Happy to trade notes with other founders and operators, or take on a short 14-day sprint around CAC modeling, PostHog attribution, paid-search waste, or AI GTM workflows.</p>
+            <p>If your board numbers do not match Stripe, paid CAC is creeping up, or your growth stack needs a real foundation before your next round, send a note. I take on occasional 14-day sprints on CAC modeling, warehouse attribution, and paid-search waste.</p>
             <div className={styles.contactLinks}>
               <a href="mailto:cameron@cameronwolf.info">Email Cameron</a>
               <Link href="/cac">

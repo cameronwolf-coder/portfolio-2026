@@ -26,7 +26,7 @@ const grainChecks = [
     code: "G4",
     title: "Matured Eligible Denominator",
     detail:
-      "Divide paid spend by matured, paid-eligible customers after refunds and disqualifications — never raw leads or top-of-funnel trials.",
+      "Divide paid spend by matured, paid-eligible customers after refunds and disqualifications, never raw leads or top-of-funnel trials.",
   },
 ] as const;
 
@@ -170,7 +170,7 @@ export default function CacCalculatorPage() {
                       : "bg-teal-700 text-white"
                   }`}
                 >
-                  {isOverCeiling ? "Over Ceiling — Hold Spend" : "Inside Target"}
+                  {isOverCeiling ? "Over Ceiling: Hold Spend" : "Inside Target"}
                 </span>
               </div>
               <div className="mt-3 font-mono text-5xl font-bold tracking-tight tabular-nums">

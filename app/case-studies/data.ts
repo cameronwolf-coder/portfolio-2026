@@ -77,9 +77,9 @@ export const caseStudies: CaseStudy[] = [
     icon: Building2,
     accent: "maroon",
     metrics: [
-      { value: "PostHog", label: "Warehouse Attribution" },
-      { value: "3,973", label: "County URLs Inventoried" },
-      { value: "AI-Ops", label: "Daily Growth Intelligence" },
+      { value: "100%", label: "Reconciled Metric Contract" },
+      { value: "3,973", label: "County SEO/AEO Pages" },
+      { value: "Daily", label: "Automated Exec Intel" },
     ],
     situation:
       "Abode Money (backed by Sequoia and Drive Capital) was scaling automated homeowner property-tax savings into a broader recurring personal finance platform. Rapid paid growth had outpaced attribution instrumentation, creative-level CPA visibility, and organic search measurement.",
@@ -101,8 +101,8 @@ export const caseStudies: CaseStudy[] = [
     accent: "teal",
     metrics: [
       { value: "EXIT", label: "Acquired by Checkr" },
-      { value: "SQL", label: "BigQuery & ClickHouse" },
-      { value: "AI", label: "Automated GTM Ops" },
+      { value: "100%", label: "Auditable Pipeline Attribution" },
+      { value: "0", label: "Manual Lead Routing" },
     ],
     situation:
       "Truv (Series B income and employment verification SaaS) had a complex B2B product for financial services but lacked a unified CRM schema, automated lead routing, and auditable attribution connecting campaign activity to pipeline.",

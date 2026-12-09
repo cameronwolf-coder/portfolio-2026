@@ -1,51 +1,51 @@
 export const principles = [
   {
     number: "01",
-    title: "Revenue truth before spend",
-    body: "Catch SQL revenue fan-outs, broken ad_id joins, and bad free-trial CPC math before scaling paid budgets.",
+    title: "Board-ready numbers before ad spend",
+    body: "Platform dashboards inflate ROAS and hide refund drag. I reconcile database revenue, fix broken attribution joins, and prove real payback before you scale budget.",
   },
   {
     number: "02",
-    title: "Full-funnel, not outbound spam",
-    body: "Top-of-funnel enrichment is a commodity. Real leverage lives in warehouse attribution, paid unit economics, programmatic AEO/SEO, and lifecycle conversion.",
+    title: "Foundations that hold up in diligence",
+    body: "Anyone can bolt on a quick AI workflow or outbound script. Experience builds the CRM schema, unit economics, and repeatable channels that survive board scrutiny and M&A diligence.",
   },
   {
     number: "03",
-    title: "Production AI with hard guardrails",
-    body: "Deterministic QA gates, isolated client credentials, and token-disciplined agent loops that ship daily work instead of fragile demos.",
+    title: "One operator who ships the work",
+    body: "No slide decks handed off to junior engineers. I write the SQL, wire PostHog and ad platforms, and run automated growth systems with hard QA gates.",
   },
 ] as const;
 
 export const portfolioProjects = [
   {
     number: "01",
-    title: "Unit economics & CAC governance",
-    system: "Model ARR bridges, separate matured paid-eligible CAC from blended noise, and mathematically stress-test trial CPC ceilings before scaling ad spend.",
-    outcome: "Capital allocation tied to real payback instead of vanity platform ROAS.",
+    title: "Board-ready CAC & payback models",
+    system: "Separate matured paid-eligible CAC from blended noise, model 12-month ARR bridges, and stress-test free-trial CPC ceilings before increasing spend.",
+    outcome: "Capital allocation tied to real cash payback instead of inflated ad-platform ROAS.",
   },
   {
     number: "02",
-    title: "PostHog warehouse & creative attribution",
-    system: "Define canonical account/property-grain funnels, charge-grain revenue contracts, and utm_content/ad_id warehouse joins across paid channels.",
-    outcome: "Creative-level CPA tied directly to database revenue.",
+    title: "Ad-to-revenue warehouse attribution",
+    system: "Connect ad-level Meta and Google spend directly to Stripe charges and account-level funnels in PostHog, BigQuery, or ClickHouse so revenue stops double-counting.",
+    outcome: "Leadership sees which exact ads produce paying customers, down to the dollar.",
   },
   {
     number: "03",
-    title: "Autonomous local growth & AEO engines",
-    system: "Wire GA4, Google Search Console, weekly DataForSEO SERP scans, and templated creative pipelines with human approval gates and live verification.",
+    title: "Compounding organic & AI search engines",
+    system: "Turn unmeasured local or category footprints into programmatic SEO and AEO engines backed by GA4, Search Console, weekly SERP tracking, and human-approved publishing.",
     outcome: "+46.5% organic click lift in 28 days without adding agency headcount.",
   },
   {
     number: "04",
-    title: "Internal AI brains & paid-search waste audits",
-    system: "Build automated Box-to-RAG knowledge pipelines, authenticated executive dashboards, and keyword-level paid-search CPC ceiling monitors.",
-    outcome: "Zero-mismatch weekly search audits and real-time leadership visibility.",
+    title: "Paid-search waste audits & executive AI brains",
+    system: "Catch overpriced keywords bleeding budget every week and connect scattered company docs into authenticated executive dashboards and RAG knowledge bases.",
+    outcome: "Zero-mismatch weekly search audits and instant answers for leadership.",
   },
   {
     number: "05",
-    title: "Multi-agent GTM control plane",
-    system: "Operate an 11-profile Linux agent fleet with 50+ automated analytics, competitive intel, and client reporting routines plus a local Apple Silicon LLM harness.",
-    outcome: "One operator ships the output of a 4–5 person growth ops pod.",
+    title: "Automated daily growth operations",
+    system: "Run production multi-agent workflows across analytics, competitive tracking, and executive reporting with isolated credentials and deterministic QA checks.",
+    outcome: "One technical operator delivers the output of a 4-5 person growth ops team.",
   },
 ] as const;
 
@@ -54,22 +54,22 @@ export const proof = [
     href: "/case-studies/abode-money",
     company: "Abode Money",
     logo: "/logos/abode.svg",
-    result: "Growth & attribution architecture",
-    detail: "Unit-economics modeling, PostHog warehouse attribution, programmatic county SEO/AEO, and automated daily growth intelligence for a Sequoia and Drive Capital-backed Austin fintech.",
+    result: "Board-ready CAC & attribution foundation",
+    detail: "Unit-economics governance, PostHog warehouse attribution, programmatic county SEO/AEO, and automated daily growth reporting for a Sequoia and Drive Capital-backed Austin fintech.",
   },
   {
     href: "/case-studies/truv",
     company: "Truv to Checkr",
     logo: "/logos/truv.svg",
-    result: "GTM data layer to acquisition",
-    detail: "Built the HubSpot Ops Hub CRM model, Clay and Pipedream routing and enrichment, BigQuery/ClickHouse attribution, and AI-assisted outbound ahead of Checkr's acquisition.",
+    result: "Diligence-ready GTM engine to exit",
+    detail: "Built the HubSpot CRM data model, automated routing and enrichment, BigQuery/ClickHouse revenue attribution, and AI-assisted outbound ahead of Checkr's acquisition.",
   },
   {
     href: "/case-studies/zappyride",
     company: "ZappyRide to J.D. Power",
     logo: "/logos/jdpower.svg",
-    result: "Startup to acquisition",
-    detail: "Built the brand, content engine, and category authority that supported 100% YoY revenue growth at near-zero CAC through acquisition by J.D. Power.",
+    result: "Zero awareness to acquisition",
+    detail: "Built the brand, category authority, and organic content engine that drove 100% YoY revenue growth at near-zero CAC through acquisition by J.D. Power.",
   },
 ] as const;
 
@@ -81,8 +81,8 @@ export const technicalProof = [
 ] as const;
 
 export const documentationSteps = [
-  ["Problem", "Name the revenue bottleneck in plain language."],
-  ["Decision", "Show the options, tradeoffs, and why you chose the path."],
-  ["System", "Map the workflow from input through handoff and measurement."],
-  ["Result", "Use the number that changed, plus what you learned when it broke."],
+  ["Bandaid: Ad-platform ROAS", "Foundation: Database revenue truth. Every dollar of spend reconciled against matured, post-refund charges in your warehouse."],
+  ["Bandaid: Vibe-coded scripts", "Foundation: Auditable systems. Clean CRM schemas, documented metric contracts, and automated checks that survive turnover and buyer diligence."],
+  ["Bandaid: Blind budget scaling", "Foundation: Math before spend. Stress-tested CPC ceilings and payback models that catch margin leaks before ad spend scales."],
+  ["Bandaid: Fragile AI demos", "Foundation: Guardrailed production loops. Isolated credentials, deterministic QA gates, and daily reporting ready for a board deck."],
 ] as const;
