@@ -98,17 +98,17 @@ export default function Home() {
             />
             <div className={styles.heroCaption}>
               <span>Cameron Wolf</span>
-              <span>Growth Lead @ Abode Money · AI-native GTM systems</span>
+              <span>Growth Lead @ Abode Money · 2x acquired (Checkr, J.D. Power)</span>
             </div>
           </div>
 
           <div className={styles.heroStatement}>
-            <p>I build the systems between a commercial bet and measurable revenue.</p>
+            <p>I build the attribution, CAC, and AI growth systems behind measurable revenue.</p>
             <div>
               <span>Unit economics</span>
-              <span>PostHog attribution</span>
+              <span>PostHog &amp; SQL</span>
               <span>Programmatic AEO/SEO</span>
-              <span>Applied AI</span>
+              <span>AI GTM systems</span>
             </div>
           </div>
         </section>
@@ -212,11 +212,11 @@ export default function Home() {
 
         <section id="contact" className={styles.contact}>
           <div className={styles.contactCopy}>
-            <p>Currently Growth Lead at Abode Money · Not actively looking</p>
-            <h2>Selectively advising founders on technical growth &amp; AI GTM sprints.</h2>
+            <p>Growth Lead at Abode Money · Not actively looking</p>
+            <h2>Focused full-time at Abode. Open to the occasional founder advisory sprint.</h2>
           </div>
           <div className={styles.contactDetails}>
-            <p>Focused full-time on scaling Abode Money. Outside my day role, I partner with a small number of Seed–Series B founders on 14-day CAC/attribution diagnostics, paid-search waste audits, and autonomous GTM builds.</p>
+            <p>Happy to trade notes with other founders and operators, or take on a short 14-day sprint around CAC modeling, PostHog attribution, paid-search waste, or AI GTM workflows.</p>
             <div className={styles.contactLinks}>
               <a href="mailto:cameron@cameronwolf.info">Email Cameron</a>
               <a href="https://www.linkedin.com/in/camwolf/" target="_blank" rel="noopener noreferrer">

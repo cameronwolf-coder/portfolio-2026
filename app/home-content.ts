@@ -55,21 +55,21 @@ export const proof = [
     company: "Abode Money",
     logo: "/logos/abode.svg",
     result: "Growth & attribution architecture",
-    detail: "Unit-economics modeling, PostHog warehouse attribution, programmatic county SEO/AEO, and automated growth intelligence for a Sequoia/Drive Capital-backed Austin fintech.",
+    detail: "Unit-economics modeling, PostHog warehouse attribution, programmatic county SEO/AEO, and automated daily growth intelligence for a Sequoia and Drive Capital-backed Austin fintech.",
+  },
+  {
+    href: "/case-studies/truv",
+    company: "Truv to Checkr",
+    logo: "/logos/truv.svg",
+    result: "GTM data layer to acquisition",
+    detail: "Built the HubSpot Ops Hub CRM model, Clay and Pipedream routing and enrichment, BigQuery/ClickHouse attribution, and AI-assisted outbound ahead of Checkr's acquisition.",
   },
   {
     href: "/case-studies/zappyride",
     company: "ZappyRide to J.D. Power",
     logo: "/logos/jdpower.svg",
     result: "Startup to acquisition",
-    detail: "Built the brand, content engine, and category authority that supported 100% YoY revenue growth at near-zero CAC through acquisition.",
-  },
-  {
-    href: "/case-studies/sweet-express",
-    company: "Sweet Express",
-    logo: "/logos/sweet-express.png",
-    result: "400,000 first-year users",
-    detail: "Recruitment, ecommerce, social, and content systems that turned an offline trucking company into a measurable digital operation.",
+    detail: "Built the brand, content engine, and category authority that supported 100% YoY revenue growth at near-zero CAC through acquisition by J.D. Power.",
   },
 ] as const;
 

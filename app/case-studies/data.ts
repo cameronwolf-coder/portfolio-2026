@@ -88,7 +88,30 @@ export const caseStudies: CaseStudy[] = [
     action:
       "Defined the canonical PostHog property-grain funnel and charge-grain revenue contract, specified the missing utm_content and ad_id Data Warehouse join for creative-level CPA reporting, built interactive CAC and trial unit-economics models with leadership, inventoried 3,973 live county-level pages for $0-CAC organic/AEO capture, and deployed automated daily PostHog, competitive, and creative intelligence pipelines.",
     result:
-      "Aligned executive leadership, external media buyers, engineering, and lifecycle operations around a single verified metric contract—preventing premature spend on unvalidated trial assumptions while building an automated technical growth foundation.",
+      "Aligned executive leadership, external media buyers, engineering, and lifecycle operations around a single verified metric contract, preventing premature spend on unvalidated trial assumptions while building an automated technical growth foundation.",
+  },
+  {
+    slug: "truv",
+    company: "Truv → Checkr",
+    role: "Senior Marketing Manager",
+    period: "September 2025 – August 2026",
+    summary:
+      "Built the GTM data layer, CRM architecture, enrichment pipelines, and revenue attribution ahead of Truv's acquisition by Checkr.",
+    icon: Building2,
+    accent: "teal",
+    metrics: [
+      { value: "EXIT", label: "Acquired by Checkr" },
+      { value: "SQL", label: "BigQuery & ClickHouse" },
+      { value: "AI", label: "Automated GTM Ops" },
+    ],
+    situation:
+      "Truv (Series B income and employment verification SaaS) had a complex B2B product for financial services but lacked a unified CRM schema, automated lead routing, and auditable attribution connecting campaign activity to pipeline.",
+    insight:
+      "Without a clean CRM data model, routing logic, and warehouse attribution, every campaign required manual lifts and every pipeline report was guesswork. Fixing the infrastructure turned pipeline generation into a repeatable system.",
+    action:
+      "Architected the HubSpot Ops Hub data model with custom objects and calculated properties. Built automated lead routing, enrichment, and lifecycle pipelines via Clay and Pipedream. Wired BigQuery and ClickHouse for pipeline attribution and revenue forecasting, and connected SmartLead, Knock, and SendGrid with AI-assisted outbound workflows.",
+    result:
+      "Eliminated manual lead routing, established an auditable attribution layer for revenue forecasting, and helped lead the GTM engine through Truv's acquisition by Checkr.",
   },
   {
     slug: "inspiration-mobility",

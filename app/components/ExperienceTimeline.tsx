@@ -17,7 +17,7 @@ const experiences: TimelineEntry[] = [
     role: "Growth Lead",
     period: "August 2026 - Present",
     description:
-      "Leading unit-economics governance, PostHog warehouse attribution, programmatic county SEO/AEO, and automated AI growth intelligence for a Sequoia and Drive Capital-backed Austin consumer fintech.",
+      "Owning unit-economics governance, PostHog warehouse attribution, programmatic county SEO/AEO, and automated daily growth intelligence for a Sequoia and Drive Capital-backed Austin consumer fintech.",
     achievements: [
       "PostHog Attribution",
       "Unit Economics & CAC",
@@ -27,11 +27,25 @@ const experiences: TimelineEntry[] = [
     accent: "teal",
   },
   {
+    company: "Truv (Acquired by Checkr)",
+    role: "Senior Marketing Manager",
+    period: "September 2025 - August 2026",
+    description:
+      "Built the GTM data layer, HubSpot Ops Hub CRM architecture, automated lead routing and enrichment (Clay, Pipedream), BigQuery/ClickHouse attribution, and AI-assisted outbound/lifecycle workflows ahead of Checkr's acquisition.",
+    achievements: [
+      "Acquired by Checkr",
+      "HubSpot Ops Hub",
+      "Clay & Pipedream",
+      "BigQuery / ClickHouse",
+    ],
+    accent: "maroon",
+  },
+  {
     company: "Independent Advisory / Wolf Bros Media",
-    role: "Founder & Fractional AI-Native Growth Architect",
+    role: "Founder & Fractional Growth Systems Builder",
     period: "2024 - Present",
     description:
-      "Selectively partnering with founders to ship autonomous local growth engines (+46.5% GSC clicks in 28 days for Pigment ATX), internal Box-to-RAG AI brains and 42-keyword paid-search waste finders (Pearlstone Partners), and production multi-agent GTM pipelines.",
+      "Built an automated local growth system for Pigment ATX (+46.5% GSC clicks in 28 days), a Box-to-RAG internal search tool and 42-keyword paid-search waste monitor for Pearlstone Partners, and an 11-agent Linux GTM control plane.",
     achievements: [
       "Autonomous Growth OS",
       "Box-to-RAG & Dashboards",

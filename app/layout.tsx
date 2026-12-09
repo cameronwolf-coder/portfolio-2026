@@ -13,13 +13,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Cameron Wolf | Growth Lead & AI-Native GTM Systems Architect",
-  description: "Growth Lead at Abode Money and AI-native GTM systems architect. Builds unit-economics models, PostHog attribution warehouses, programmatic SEO/AEO engines, and production agent workflows. Previously scaled ZappyRide to its J.D. Power acquisition.",
-  keywords: ["growth lead", "GTM engineer", "AI-native GTM", "PostHog attribution", "unit economics", "CAC modeling", "programmatic SEO", "Abode Money", "ZappyRide", "J.D. Power", "fractional growth advisor"],
+  title: "Cameron Wolf | Growth Lead & GTM Systems Builder",
+  description: "Growth Lead at Abode Money with two startup acquisitions (Truv acquired by Checkr; ZappyRide acquired by J.D. Power). Builds CAC models, PostHog attribution warehouses, programmatic SEO/AEO engines, and AI GTM workflows.",
+  keywords: ["growth lead", "GTM engineer", "AI-native GTM", "PostHog attribution", "unit economics", "CAC modeling", "programmatic SEO", "Abode Money", "Truv", "Checkr", "ZappyRide", "J.D. Power"],
   authors: [{ name: "Cameron Wolf" }],
   openGraph: {
-    title: "Cameron Wolf | Growth Lead & AI-Native GTM Systems Architect",
-    description: "Growth Lead at Abode Money. Unit economics, PostHog attribution, programmatic SEO/AEO, and production AI GTM systems.",
+    title: "Cameron Wolf | Growth Lead & GTM Systems Builder",
+    description: "Growth Lead at Abode Money. 2x acquired (Truv to Checkr, ZappyRide to J.D. Power). Unit economics, PostHog attribution, and AI GTM systems.",
     url: "https://cameronwolf.info",
     siteName: "Cameron Wolf Portfolio",
     locale: "en_US",
@@ -27,8 +27,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cameron Wolf | Growth Lead & AI-Native GTM Systems Architect",
-    description: "Growth Lead at Abode Money. Unit economics, PostHog attribution, and production AI GTM systems.",
+    title: "Cameron Wolf | Growth Lead & GTM Systems Builder",
+    description: "Growth Lead at Abode Money. 2x acquired (Truv to Checkr, ZappyRide to J.D. Power). Unit economics, PostHog attribution, and AI GTM systems.",
   },
   robots: {
     index: true,
@@ -67,9 +67,9 @@ const jsonLd = {
     "name": "Abode Money"
   },
   "award": [
-    "+2000% Audience Growth at ZappyRide",
-    "Facilitated ZappyRide acquisition by J.D. Power",
-    "200% Website Traffic Increase at Keller Williams"
+    "Helped lead Truv through acquisition by Checkr",
+    "Facilitated ZappyRide acquisition by J.D. Power (100% YoY revenue growth)",
+    "+2000% Audience Growth and 400K portal users at Sweet Express"
   ]
 };
 
