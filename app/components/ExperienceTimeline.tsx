@@ -13,18 +13,32 @@ interface TimelineEntry {
 
 const experiences: TimelineEntry[] = [
   {
-    company: "Truv",
-    role: "Senior Marketing Manager",
-    period: "September 2025 - Present",
+    company: "Abode Money",
+    role: "Growth Lead",
+    period: "August 2026 - Present",
     description:
-      "Engineering the GTM data layer from scratch. Architected CRM custom objects, built automation pipelines in HubSpot Ops Hub, wired up enrichment workflows through Clay and Pipedream, and deployed AI-powered outreach systems that generate pipeline without manual ops.",
+      "Leading unit-economics governance, PostHog warehouse attribution, programmatic county SEO/AEO, and automated AI growth intelligence for a Sequoia and Drive Capital-backed Austin consumer fintech.",
     achievements: [
-      "CRM Architecture",
-      "Automation Pipelines",
-      "AI-Native GTM",
-      "Series B SaaS",
+      "PostHog Attribution",
+      "Unit Economics & CAC",
+      "Programmatic SEO/AEO",
+      "Consumer Fintech",
     ],
     accent: "teal",
+  },
+  {
+    company: "Independent Advisory / Wolf Bros Media",
+    role: "Founder & Fractional AI-Native Growth Architect",
+    period: "2024 - Present",
+    description:
+      "Selectively partnering with founders to ship autonomous local growth engines (+46.5% GSC clicks in 28 days for Pigment ATX), internal Box-to-RAG AI brains and 42-keyword paid-search waste finders (Pearlstone Partners), and production multi-agent GTM pipelines.",
+    achievements: [
+      "Autonomous Growth OS",
+      "Box-to-RAG & Dashboards",
+      "DataForSEO Waste Audits",
+      "11-Agent Fleet",
+    ],
+    accent: "gold",
   },
   {
     company: "Inspiration Mobility",

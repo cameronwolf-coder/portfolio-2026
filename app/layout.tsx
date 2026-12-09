@@ -13,13 +13,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Cameron Wolf | GTM Engineer & Growth Architect",
-  description: "GTM Engineer who builds CRM architecture, automation pipelines, and data infrastructure. Facilitated the acquisition of ZappyRide by J.D. Power. Currently engineering GTM systems at Truv.",
-  keywords: ["GTM engineer", "go-to-market engineering", "CRM architecture", "marketing automation", "data pipelines", "API integrations", "ZappyRide", "J.D. Power", "HubSpot", "growth infrastructure"],
+  title: "Cameron Wolf | Growth Lead & AI-Native GTM Systems Architect",
+  description: "Growth Lead at Abode Money and AI-native GTM systems architect. Builds unit-economics models, PostHog attribution warehouses, programmatic SEO/AEO engines, and production agent workflows. Previously scaled ZappyRide to its J.D. Power acquisition.",
+  keywords: ["growth lead", "GTM engineer", "AI-native GTM", "PostHog attribution", "unit economics", "CAC modeling", "programmatic SEO", "Abode Money", "ZappyRide", "J.D. Power", "fractional growth advisor"],
   authors: [{ name: "Cameron Wolf" }],
   openGraph: {
-    title: "Cameron Wolf | GTM Engineer & Growth Architect",
-    description: "GTM Engineer who builds growth infrastructure, not just strategy. From stealth startup to J.D. Power acquisition.",
+    title: "Cameron Wolf | Growth Lead & AI-Native GTM Systems Architect",
+    description: "Growth Lead at Abode Money. Unit economics, PostHog attribution, programmatic SEO/AEO, and production AI GTM systems.",
     url: "https://cameronwolf.info",
     siteName: "Cameron Wolf Portfolio",
     locale: "en_US",
@@ -27,8 +27,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cameron Wolf | GTM Engineer & Growth Architect",
-    description: "GTM Engineer who builds CRM architecture, automation pipelines, and growth infrastructure.",
+    title: "Cameron Wolf | Growth Lead & AI-Native GTM Systems Architect",
+    description: "Growth Lead at Abode Money. Unit economics, PostHog attribution, and production AI GTM systems.",
   },
   robots: {
     index: true,
@@ -40,24 +40,23 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Cameron Wolf",
-  "jobTitle": "GTM Engineer",
-  "description": "GTM Engineer specializing in CRM architecture, automation pipelines, data infrastructure, and AI-native growth systems.",
+  "jobTitle": "Growth Lead & AI-Native GTM Systems Architect",
+  "description": "Growth Lead at Abode Money specializing in unit economics, PostHog warehouse attribution, programmatic SEO/AEO, and production AI-native GTM systems.",
   "url": "https://cameronwolf.info",
   "email": "cameron@cameronwolf.info",
   "sameAs": [
     "https://www.linkedin.com/in/camwolf/"
   ],
   "knowsAbout": [
+    "Growth Engineering",
     "GTM Engineering",
-    "CRM Architecture",
-    "Marketing Automation",
-    "Data Pipelines",
-    "API Integrations",
-    "HubSpot Ops Hub",
-    "Growth Infrastructure",
-    "Pipeline Analytics",
-    "AI-Native GTM Tools",
-    "Attribution Modeling"
+    "Unit Economics & CAC Modeling",
+    "PostHog & Data Warehouse Attribution",
+    "Programmatic SEO & AEO",
+    "Paid Acquisition Architecture",
+    "Production AI Agent Workflows",
+    "Python & SQL",
+    "Lifecycle Automation"
   ],
   "alumniOf": {
     "@type": "EducationalOrganization",
@@ -65,7 +64,7 @@ const jsonLd = {
   },
   "worksFor": {
     "@type": "Organization",
-    "name": "Truv"
+    "name": "Abode Money"
   },
   "award": [
     "+2000% Audience Growth at ZappyRide",

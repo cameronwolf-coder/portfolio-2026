@@ -3,7 +3,7 @@ import { submitCaseStudyNotification } from "./notification";
 
 const submission = {
   email: "reader@example.com",
-  slug: "truv",
+  slug: "abode-money",
 };
 
 describe("submitCaseStudyNotification", () => {

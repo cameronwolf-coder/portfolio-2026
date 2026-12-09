@@ -68,27 +68,27 @@ export const caseStudies: CaseStudy[] = [
       "2,000% audience growth. 400,000 portal users in the first 12 months. Increased revenue year over year and established a brand presence that few competitors in Michigan could rival. Proved that even in a traditional industry, digital-first brand building drives real business outcomes.",
   },
   {
-    slug: "truv",
-    company: "Truv · Series B SaaS",
-    role: "Senior Marketing Manager",
-    period: "2025 – Present",
+    slug: "abode-money",
+    company: "Abode Money · Austin Consumer Fintech",
+    role: "Growth Lead",
+    period: "August 2026 – Present",
     summary:
-      "Engineering the GTM data layer and automation infrastructure for a Series B compliance SaaS targeting enterprise buyers.",
+      "Leading unit-economics governance, PostHog warehouse attribution, programmatic county SEO/AEO, and automated growth intelligence for a Sequoia and Drive Capital-backed homeowner fintech.",
     icon: Building2,
     accent: "maroon",
     metrics: [
-      { value: "B2B", label: "Enterprise Pipeline" },
-      { value: "ABM", label: "Account-Based Strategy" },
-      { value: "AI", label: "Powered Automation" },
+      { value: "PostHog", label: "Warehouse Attribution" },
+      { value: "3,973", label: "County URLs Inventoried" },
+      { value: "AI-Ops", label: "Daily Growth Intelligence" },
     ],
     situation:
-      "Truv is a Series B verification and compliance SaaS company that needed GTM infrastructure built from scratch. The product is technically complex (income and employment verification for financial services) and the existing marketing stack had no CRM architecture, no automation pipelines, and no data layer connecting activity to pipeline.",
+      "Abode Money (backed by Sequoia and Drive Capital) was scaling automated homeowner property-tax savings into a broader recurring personal finance platform. Rapid paid growth had outpaced attribution instrumentation, creative-level CPA visibility, and organic search measurement.",
     insight:
-      "The bottleneck wasn't strategy or messaging. It was infrastructure. Without a proper CRM schema, lead routing logic, and attribution model, every campaign was a manual lift and every report was a guess. Build the systems first, and pipeline generation becomes a repeatable, measurable process.",
+      "Scaling paid spend blindly without creative-to-revenue attribution or strict unit-economics ceilings burns margin fast. Locking down the PostHog property-grain metric contract, mathematically stress-testing new offers before scaling, and activating an unmeasured multi-thousand-URL local footprint creates compounding growth without linear ad spend.",
     action:
-      "Architected the CRM data model with HubSpot custom objects and calculated properties. Built automation pipelines for lead routing, lifecycle management, and enrichment via Clay and Pipedream. Deployed AI-powered outreach tools using OpenAI and Claude APIs. Wired up BigQuery and ClickHouse for attribution and pipeline analytics. Connected SmartLead, Knock, and SendGrid for multi-channel orchestration.",
+      "Defined the canonical PostHog property-grain funnel and charge-grain revenue contract, specified the missing utm_content and ad_id Data Warehouse join for creative-level CPA reporting, built interactive CAC and trial unit-economics models with leadership, inventoried 3,973 live county-level pages for $0-CAC organic/AEO capture, and deployed automated daily PostHog, competitive, and creative intelligence pipelines.",
     result:
-      "Significant pipeline growth with dramatically reduced manual work. Eliminated manual lead routing entirely. Built an auditable attribution layer for revenue forecasting. The GTM infrastructure now compounds: every workflow improves targeting accuracy, every integration reduces operational overhead, and every automation frees hours per week for strategic work.",
+      "Aligned executive leadership, external media buyers, engineering, and lifecycle operations around a single verified metric contract—preventing premature spend on unvalidated trial assumptions while building an automated technical growth foundation.",
   },
   {
     slug: "inspiration-mobility",

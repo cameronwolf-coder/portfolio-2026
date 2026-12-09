@@ -19,50 +19,50 @@ export const principles = [
 export const portfolioProjects = [
   {
     number: "01",
-    title: "Lead scoring and routing",
-    system: "Combine sources, enrich each record, score against the ICP, then route qualified accounts to the right owner with context intact.",
-    outcome: "Better qualified conversion and shorter response time.",
+    title: "Unit economics & CAC governance",
+    system: "Model ARR bridges, separate matured paid-eligible CAC from blended noise, and mathematically stress-test trial CPC ceilings before scaling ad spend.",
+    outcome: "Capital allocation tied to real payback instead of vanity platform ROAS.",
   },
   {
     number: "02",
-    title: "Intent-based prospecting",
-    system: "Monitor buying signals such as site visits, hiring, funding, technology changes, and leadership moves, then trigger outreach while the signal is fresh.",
-    outcome: "More relevant conversations with less wasted volume.",
+    title: "PostHog warehouse & creative attribution",
+    system: "Define canonical account/property-grain funnels, charge-grain revenue contracts, and utm_content/ad_id warehouse joins across paid channels.",
+    outcome: "Creative-level CPA tied directly to database revenue.",
   },
   {
     number: "03",
-    title: "Personalized outreach at scale",
-    system: "Research the prospect, generate useful talking points, sequence the message, and feed engagement back into the next decision.",
-    outcome: "Higher reply rates without turning the copy into mail merge sludge.",
+    title: "Autonomous local growth & AEO engines",
+    system: "Wire GA4, Google Search Console, weekly DataForSEO SERP scans, and templated creative pipelines with human approval gates and live verification.",
+    outcome: "+46.5% organic click lift in 28 days without adding agency headcount.",
   },
   {
     number: "04",
-    title: "Revenue analytics and attribution",
-    system: "Connect campaign, sales, CRM, and product data so the team can see which work creates pipeline and which work just creates activity.",
-    outcome: "Budget and GTM decisions tied to revenue evidence.",
+    title: "Internal AI brains & paid-search waste audits",
+    system: "Build automated Box-to-RAG knowledge pipelines, authenticated executive dashboards, and keyword-level paid-search CPC ceiling monitors.",
+    outcome: "Zero-mismatch weekly search audits and real-time leadership visibility.",
   },
   {
     number: "05",
-    title: "Customer health and expansion",
-    system: "Combine usage, support, billing, and engagement signals to flag churn risk and surface expansion timing before the account goes quiet.",
-    outcome: "More retained revenue and earlier expansion conversations.",
+    title: "Multi-agent GTM control plane",
+    system: "Operate an 11-profile Linux agent fleet with 50+ automated analytics, competitive intel, and client reporting routines plus a local Apple Silicon LLM harness.",
+    outcome: "One operator ships the output of a 4–5 person growth ops pod.",
   },
 ] as const;
 
 export const proof = [
   {
-    href: "/case-studies/truv",
-    company: "Truv",
-    logo: "/logos/truv.svg",
-    result: "GTM infrastructure from scratch",
-    detail: "CRM architecture, lifecycle automation, enrichment, attribution, and AI-assisted GTM operations for a Series B fintech company.",
+    href: "/case-studies/abode-money",
+    company: "Abode Money",
+    logo: "/logos/abode.svg",
+    result: "Growth & attribution architecture",
+    detail: "Unit-economics modeling, PostHog warehouse attribution, programmatic county SEO/AEO, and automated growth intelligence for a Sequoia/Drive Capital-backed Austin fintech.",
   },
   {
     href: "/case-studies/zappyride",
     company: "ZappyRide to J.D. Power",
     logo: "/logos/jdpower.svg",
     result: "Startup to acquisition",
-    detail: "Built the brand, content engine, and category authority that supported 100% YoY revenue growth through acquisition.",
+    detail: "Built the brand, content engine, and category authority that supported 100% YoY revenue growth at near-zero CAC through acquisition.",
   },
   {
     href: "/case-studies/sweet-express",
@@ -74,10 +74,10 @@ export const proof = [
 ] as const;
 
 export const technicalProof = [
-  ["Automation", "n8n, Clay, Pipedream, HubSpot Ops Hub"],
-  ["Data and APIs", "REST, webhooks, TypeScript, Python"],
-  ["Analytics", "SQL, BigQuery, ClickHouse, Hex"],
-  ["Applied AI", "OpenAI, Claude, Firecrawl, agent workflows"],
+  ["Attribution & Analytics", "PostHog (HogQL, Warehouse), SQL, BigQuery, ClickHouse, GA4, GSC, DataForSEO"],
+  ["Engineering & APIs", "Python, TypeScript, Next.js, REST/GraphQL, webhooks, Linux"],
+  ["Lifecycle & Paid Scale", "Meta & Google Ads, Knock, SendGrid, HubSpot, Intercom"],
+  ["Applied AI & Agents", "Hermes Agent, Claude Code, Codex, MCP, RAG pipelines, llama.cpp / MLX"],
 ] as const;
 
 export const documentationSteps = [

@@ -12,14 +12,14 @@ import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.cameronwolf.info"),
-  title: "GTM Engineering Portfolio | Cameron Wolf",
+  title: "Growth Lead & AI-Native GTM Systems | Cameron Wolf",
   description:
-    "A business-first GTM engineering portfolio covering CRM architecture, automation, lead routing, attribution, AI workflows, and revenue systems built by Cameron Wolf.",
+    "Growth Lead at Abode Money. Unit economics, PostHog attribution warehouses, programmatic SEO/AEO engines, and production AI GTM systems built by Cameron Wolf.",
   alternates: { canonical: "https://www.cameronwolf.info" },
   openGraph: {
-    title: "GTM Engineering Portfolio | Cameron Wolf",
+    title: "Growth Lead & AI-Native GTM Systems | Cameron Wolf",
     description:
-      "Revenue systems, real constraints, and end-to-end GTM engineering work by Cameron Wolf.",
+      "Unit economics, attribution architecture, and production AI-native GTM systems built by Cameron Wolf.",
     url: "https://www.cameronwolf.info",
     siteName: "Cameron Wolf",
     locale: "en_US",
@@ -27,9 +27,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "GTM Engineering Portfolio | Cameron Wolf",
+    title: "Growth Lead & AI-Native GTM Systems | Cameron Wolf",
     description:
-      "Revenue systems, real constraints, and end-to-end GTM engineering work by Cameron Wolf.",
+      "Unit economics, attribution architecture, and production AI-native GTM systems built by Cameron Wolf.",
   },
 };
 
@@ -39,17 +39,21 @@ const personJsonLd = {
   "@id": "https://www.cameronwolf.info/#person",
   name: "Cameron Wolf",
   url: "https://www.cameronwolf.info",
-  jobTitle: "GTM Engineer",
+  jobTitle: "Growth Lead",
+  worksFor: {
+    "@type": "Organization",
+    name: "Abode Money",
+  },
   email: "cameron@cameronwolf.info",
   sameAs: ["https://www.linkedin.com/in/camwolf/", "https://lupine.agency"],
   knowsAbout: [
+    "Growth Leadership",
     "GTM Engineering",
-    "CRM Architecture",
-    "Revenue Operations",
-    "Marketing Automation",
-    "AI Workflows",
-    "Attribution",
-    "Pipeline Analytics",
+    "Unit Economics",
+    "PostHog Attribution",
+    "Programmatic SEO & AEO",
+    "AI Agent Workflows",
+    "Paid Acquisition",
   ],
 } as const;
 
@@ -94,16 +98,16 @@ export default function Home() {
             />
             <div className={styles.heroCaption}>
               <span>Cameron Wolf</span>
-              <span>GTM engineer · systems builder</span>
+              <span>Growth Lead @ Abode Money · AI-native GTM systems</span>
             </div>
           </div>
 
           <div className={styles.heroStatement}>
-            <p>I build the systems between a good idea and measurable revenue.</p>
+            <p>I build the systems between a commercial bet and measurable revenue.</p>
             <div>
-              <span>CRM architecture</span>
-              <span>Automation</span>
-              <span>Attribution</span>
+              <span>Unit economics</span>
+              <span>PostHog attribution</span>
+              <span>Programmatic AEO/SEO</span>
               <span>Applied AI</span>
             </div>
           </div>
@@ -208,11 +212,11 @@ export default function Home() {
 
         <section id="contact" className={styles.contact}>
           <div className={styles.contactCopy}>
-            <p>Available for the right build</p>
-            <h2>Your next GTM hire should leave working systems behind.</h2>
+            <p>Currently Growth Lead at Abode Money · Not actively looking</p>
+            <h2>Selectively advising founders on technical growth &amp; AI GTM sprints.</h2>
           </div>
           <div className={styles.contactDetails}>
-            <p>I architect the CRM, wire the APIs, build the automation, and connect the work to revenue.</p>
+            <p>Focused full-time on scaling Abode Money. Outside my day role, I partner with a small number of Seed–Series B founders on 14-day CAC/attribution diagnostics, paid-search waste audits, and autonomous GTM builds.</p>
             <div className={styles.contactLinks}>
               <a href="mailto:cameron@cameronwolf.info">Email Cameron</a>
               <a href="https://www.linkedin.com/in/camwolf/" target="_blank" rel="noopener noreferrer">
@@ -225,7 +229,7 @@ export default function Home() {
 
       <footer className={styles.footer}>
         <span>© {new Date().getFullYear()} Cameron Wolf</span>
-        <span>GTM engineering · systems · proof</span>
+        <span>Growth Lead @ Abode Money · selective advisory · systems</span>
       </footer>
     </div>
   );

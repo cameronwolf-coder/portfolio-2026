@@ -314,22 +314,22 @@ export default function Home() {
                 <div className="mb-6">
                   <span className="text-xs sm:text-sm font-mono text-maroon-light">SYSTEM AUDIT 01</span>
                   <h3 className="font-sans font-bold text-2xl sm:text-3xl md:text-4xl mt-2 mb-4">
-                    ENTERPRISE GROWTH LOGIC LAYER
+                    CONSUMER FINTECH GROWTH &amp; ATTRIBUTION LAYER
                   </h3>
-                  <p className="text-xs sm:text-sm font-mono text-dark-muted mb-6">Truv · Series B Enterprise Compliance SaaS</p>
+                  <p className="text-xs sm:text-sm font-mono text-dark-muted mb-6">Abode Money · Austin Consumer Fintech (Sequoia / Drive Capital)</p>
                 </div>
 
                 <div className="mb-6">
                   <h4 className="font-semibold text-base sm:text-lg mb-2">Outcome</h4>
                   <p className="text-sm sm:text-base text-dark-muted leading-relaxed">
-                    Built the CRM and automation spine for a high-velocity B2B growth engine at Truv (Series B, enterprise compliance SaaS).
+                    Built the canonical PostHog attribution contract, CAC unit-economics models, programmatic county SEO/AEO blueprint, and automated daily growth intelligence layer at Abode Money.
                   </p>
                 </div>
 
                 <div className="mb-6">
                   <h4 className="font-semibold text-base sm:text-lg mb-2">What Was Built</h4>
                   <p className="text-sm sm:text-base text-dark-muted leading-relaxed">
-                    Architected a deterministic lifecycle management system using HubSpot Ops Hub, custom objects, and constraint-based workflow logic. Integrated ClickHouse and BigQuery for real-time attribution. Deployed Clay for enrichment pipelines and SmartLead + Knock for multi-channel orchestration.
+                    Defined the property-grain funnel and charge-grain revenue contract in PostHog, specified the utm_content and ad_id Data Warehouse join for creative-level CPA reporting, inventoried 3,973 county-level organic URLs, and automated daily PostHog, competitive, and creative intelligence pipelines.
                   </p>
                 </div>
 
@@ -337,20 +337,20 @@ export default function Home() {
                   <h4 className="font-semibold text-base sm:text-lg mb-3">System Architecture</h4>
                   <div className="grid sm:grid-cols-2 gap-4 text-xs sm:text-sm">
                     <div>
-                      <span className="font-mono text-maroon-light">CRM & Logic:</span>
-                      <p className="text-dark-muted mt-1">HubSpot (Ops Hub, custom objects, workflows, calculated properties)</p>
+                      <span className="font-mono text-maroon-light">Analytics &amp; Attribution:</span>
+                      <p className="text-dark-muted mt-1">PostHog (HogQL, Data Warehouse, Funnels, Experiments)</p>
                     </div>
                     <div>
-                      <span className="font-mono text-teal">Data Plane:</span>
-                      <p className="text-dark-muted mt-1">BigQuery, ClickHouse, Hex</p>
+                      <span className="font-mono text-teal">Acquisition &amp; Organic:</span>
+                      <p className="text-dark-muted mt-1">Meta Ads, Programmatic SEO / AEO, DataForSEO</p>
                     </div>
                     <div>
-                      <span className="font-mono text-teal-light">Enrichment:</span>
-                      <p className="text-dark-muted mt-1">Clay</p>
+                      <span className="font-mono text-teal-light">Lifecycle:</span>
+                      <p className="text-dark-muted mt-1">Knock, SendGrid, HubSpot</p>
                     </div>
                     <div>
-                      <span className="font-mono text-maroon-light">Activation:</span>
-                      <p className="text-dark-muted mt-1">SmartLead, Knock, SendGrid</p>
+                      <span className="font-mono text-maroon-light">AI Intelligence:</span>
+                      <p className="text-dark-muted mt-1">Python, Automated Daily PostHog &amp; Creative Pipelines</p>
                     </div>
                   </div>
                 </div>
